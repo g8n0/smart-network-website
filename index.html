@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="TJKT Smart Network - Penyedia Layanan Perancangan, Konfigurasi Router L2/L3, Keamanan Firewall, dan Server IoT Jaringan IT Profesional.">
+    <title>TJKT Smart Network | Solusi Jaringan & Infrastruktur IT Profesional</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Ambient Glow & Grid Grid Lines -->
+    <div class="bg-grid-overlay"></div>
+
+    <!-- Cursor-Following Background Tile Highlight -->
+    <div id="bg-tile-highlight"></div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Header & Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="container nav-container">
+            <a href="#beranda" class="brand-logo" id="brand-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                        <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                        <path d="M12 13v3"></path>
+                    </svg>
+                </div>
+                <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#beranda" class="nav-link active" id="nav-beranda">Beranda</a></li>
+                    <li><a href="#layanan" class="nav-link" id="nav-layanan">Layanan</a></li>
+                    <li><a href="attacks.html" class="nav-link" id="nav-attacks">Attack Center</a></li>
+                    <li><a href="learning.html" class="nav-link" id="nav-learning">Belajar Jaringan</a></li>
+                    <li><a href="#kontak" class="nav-link" id="nav-kontak">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-sm btn-ai" id="btn-toggle-chat" title="Buka AI Asisten">
+                    <svg class="ai-logo-svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-nav" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#ai-grad-nav)"></circle>
+                        <ellipse class="ai-logo-orbit" cx="12" cy="12" rx="10.4" ry="4.3" stroke="#00f2fe"
+                            stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.9"></ellipse>
+                        <line x1="5.9" y1="7.9" x2="12" y2="12" stroke="#00f2fe" stroke-width="0.9" opacity="0.7"></line>
+                        <line x1="18.1" y1="14.1" x2="12" y2="12" stroke="#4facfe" stroke-width="0.9" opacity="0.7"></line>
+                        <circle cx="4.6" cy="6.6" r="1.7" fill="#00f2fe"></circle>
+                        <circle cx="19.4" cy="15.4" r="1.7" fill="#4facfe"></circle>
+                        <circle cx="18" cy="4.4" r="1.2" fill="#7dfbff"></circle>
+                        <circle cx="6.4" cy="18.6" r="1.2" fill="#7dfbff"></circle>
+                        <path d="M20.3 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#00f2fe"></path>
+                    </svg>
+                    <span>Asisten AI</span>
+                </button>
+                <a href="#kontak" class="btn btn-sm btn-primary">Konsultasi</a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section id="beranda" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Infrastruktur Jaringan Standar Industri</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Solusi Jaringan & <br>
+                        <span class="gradient-text">Infrastruktur IT</span> Profesional
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Membangun konektivitas berkecepatan tinggi:
+                        <span id="typing-text" class="typing-text"></span><span class="cursor">|</span>
+                    </p>
+
+                    <p class="hero-description">
+                        Layanan integrasi jaringan terpercaya untuk sekolah, perkantoran, dan data center. Menjamin
+                        stabilitas 99.99%, keamanan ketat, dan performa tinggi secara kontinu.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#layanan" class="btn btn-primary btn-lg">
+                            <span>Jelajahi Layanan</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#kontak" class="btn btn-secondary btn-lg">
+                            <span>Konsultasi Gratis</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <span class="metric-value">99.99%</span>
+                            <span class="metric-label">Service Uptime</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">&lt; 1.2ms</span>
+                            <span class="metric-label">Latency Optima</span>
+                        </div>
+                        <div class="metric-divider"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">10 Gbps</span>
+                            <span class="metric-label">Fiber Trunk Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase / B2B SaaS Window Mockup Frame -->
+                <div class="hero-visual">
+                    <div class="saas-window-frame">
+                        <div class="saas-window-header">
+                            <div class="saas-window-controls">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="saas-window-urlbar">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                <span>https://dashboard.tjkt.net/core-network-status</span>
+                            </div>
+                            <span class="status-badge pulse-green">Online</span>
+                        </div>
+
+                        <div class="widget-body">
+                            <!-- Visual Topologi Node Diagram -->
+                            <div class="node-diagram">
+                                <div class="node central-node">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                                        <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                    </svg>
+                                    <span>Core L3 Switch</span>
+                                </div>
+
+                                <div class="connection-lines">
+                                    <div class="line line-left"></div>
+                                    <div class="line line-center"></div>
+                                    <div class="line line-right"></div>
+                                </div>
+
+                                <div class="sub-nodes">
+                                    <div class="node sub-node">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        </svg>
+                                        <span>Firewall</span>
+                                    </div>
+                                    <div class="node sub-node active">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                                        </svg>
+                                        <span>LAN Trunk</span>
+                                    </div>
+                                    <div class="node sub-node">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                                        </svg>
+                                        <span>Wi-Fi 6 AP</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Terminal Feed -->
+                            <div class="terminal-box">
+                                <div class="term-line"><span class="term-prompt">$</span> systemctl status
+                                    tjkt-core-router</div>
+                                <div class="term-line success">&gt; [OK] BGP & OSPF Routing Tables Synchronized</div>
+                                <div class="term-line success">&gt; [OK] Next-Gen Firewall Threat Engine Active</div>
+                                <div class="term-line highlight">&gt; Ping test to gateway (10.0.0.1): 0.8ms - 0% loss
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget-footer">
+                            <span>Teknologi: Cisco • MikroTik • Ubiquiti</span>
+                            <span class="accent-text">Auto Failover Enabled</span>
+</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. SECTION LAYANAN (BENTO GRID) -->
+        <section id="layanan" class="services-section section-padding reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">LAYANAN UNGGULAN</span>
+                    <h2 class="section-title">Solusi Infrastruktur <span class="gradient-text">Bento Grid</span></h2>
+                    <p class="section-subtitle">
+                        Perancangan terstruktur dengan standar arsitektur IT modern, efisiensi tinggi, dan perlindungan
+                        mendalam.
+                    </p>
+                </div>
+
+                <!-- Bento Grid Container -->
+                <div class="bento-grid">
+
+                    <!-- Card 1: Topologi & Fiber Optic (Featured Large Card) -->
+                    <div class="bento-card bento-lg" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="bento-content">
+                            <div class="bento-badge">Unggulan</div>
+                            <div class="card-icon-wrap">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="bento-title">Perancangan & Topologi Jaringan</h3>
+                            <p class="bento-description">
+                                Desain dan arsitektur LAN, WAN, serta jaringan Fiber Optic skala enterprise. Penggelaran
+                                infrastruktur dengan manajemen kabel rapi (Cable Management) dan skema redundancy
+                                tinggi.
+                            </p>
+                            <ul class="feature-checklist">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Perancangan Skema Topologi Star, Mesh, & Hybrid
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Instalasi Backhaul Fiber Optic & Splicing
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Dokumentasi Pemetaan Port & Labeling Kabel
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bento-visual topology-preview">
+                            <div class="topo-card">
+                                <span class="topo-tag">Core Layer</span>
+                                <span class="topo-val">100 Gbit/s Backbone</span>
+                            </div>
+                            <div class="topo-card">
+                                <span class="topo-tag">Access Layer</span>
+                                <span class="topo-val">Cat6A & Multi-Gigabit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Konfigurasi Router & Switch L2/L3 -->
+                    <div class="bento-card" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="bento-content">
+                            <div class="card-icon-wrap">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <h3 class="bento-title">Konfigurasi Router & Switch L2/L3</h3>
+                            <p class="bento-description">
+                                Pengaturan mendalam untuk perangkat Cisco, MikroTik, dan Ubiquiti. Optimasi pembagian
+                                bandwidth, VLAN segmentation, dan routing dinamis OSPF/BGP.
+                            </p>
+                            <div class="tags-group">
+                                <span class="tech-tag">Cisco IOS</span>
+                                <span class="tech-tag">MikroTik RouterOS</span>
+                                <span class="tech-tag">Ubiquiti UniFi</span>
+                                <span class="tech-tag">VLAN & Trunking</span>
+                                <span class="tech-tag">QoS Traffic Shaper</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Keamanan & Firewall Jaringan -->
+                    <div class="bento-card" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="bento-content">
+                            <div class="card-icon-wrap">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="bento-title">Keamanan & Firewall Jaringan</h3>
+                            <p class="bento-description">
+                                Proteksi komprehensif dari serangan siber, penyusup, dan malware. Penerapan VPN
+                                Site-to-Site, IPS/IDS, serta filter konten ketat untuk operasional aman.
+                            </p>
+                            <ul class="feature-checklist">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Next-Gen Firewall Rules & Filtering
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Encrypted IPsec / WireGuard VPN
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    IDS / IPS Intrusion Detection & Prevention
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Zero Trust Access Control & Content Filtering
+                                </li>
+                            </ul>
+                            <div class="tags-group">
+                                <span class="tech-tag">Fortinet FortiGate</span>
+                                <span class="tech-tag">IPsec / WireGuard</span>
+                                <span class="tech-tag">IDS / IPS Sensor</span>
+                                <span class="tech-tag">SSL Inspection</span>
+                                <span class="tech-tag">Zero Trust</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Smart IoT Network & Server Setup (Wide Card) -->
+                    <div class="bento-card bento-wide" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="bento-content">
+                            <div class="card-icon-wrap">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                                </svg>
+                            </div>
+                            <h3 class="bento-title">Smart IoT Network & Server Setup</h3>
+                            <p class="bento-description">
+                                Integrasi ekosistem IoT cerdas, pengelompokan sensor otomatis, serta instalasi server
+                                lokal (Linux/Windows Server) untuk manajemen data real-time, NAS Storage, dan sistem
+                                absensi/CCTV.
+                            </p>
+                            <ul class="feature-checklist">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Rack Server & NAS Storage Lokal Terisolasi
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    IoT Gateway & Klaster Sensor Otomatis
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Monitoring & Alerting Dashboard 24/7
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Integrasi Absensi, CCTV & Access Control
+                                </li>
+                            </ul>
+                            <div class="bento-visual topology-preview">
+                                <div class="topo-card">
+                                    <span class="topo-tag">Server Uptime</span>
+                                    <span class="topo-val">99.99% SLA</span>
+                                </div>
+                                <div class="topo-card">
+                                    <span class="topo-tag">Sensor Aktif</span>
+                                    <span class="topo-val">500+ Node IoT</span>
+                                </div>
+                                <div class="topo-card">
+                                    <span class="topo-tag">Penyimpanan</span>
+                                    <span class="topo-val">NAS Auto-Backup</span>
+                                </div>
+                            </div>
+                            <div class="bento-footer-flex">
+                                <span class="highlight-pill">✓ Linux & Windows Server</span>
+                                <span class="highlight-pill">✓ Automated Alerting System</span>
+                                <span class="highlight-pill">✓ Remote Monitoring 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Dynamic Pricing Paket Layanan -->
+                <div class="pricing-section">
+                    <div class="section-header text-center">
+                        <span class="section-tag">PAKET & HARGA</span>
+                        <h2 class="section-title">Harga <span class="gradient-text">Paket Layanan</span></h2>
+                        <p class="section-subtitle">
+                            Estimasi harga dinamis per paket, menyesuaikan jumlah node. Geser slider untuk melihat
+                            perkiraan biaya proyek Anda.
+                        </p>
+                    </div>
+
+                    <div class="pricing-controls">
+                        <div class="pricing-slider-row">
+                            <span class="pricing-label">Jumlah Node</span>
+                            <input type="range" id="pkg-node-slider" class="price-range-slider" min="10" max="500"
+                                step="5" value="50" aria-label="Jumlah Node">
+                            <span class="pricing-value" id="pkg-node-label">50 Node</span>
+                        </div>
+                    </div>
+
+                    <div class="pricing-grid">
+                        <div class="pricing-card" data-pkg-base="1500000" data-pkg-node="20000" data-pkg-hw="1000000" data-pkg-hwnode="15000">
+                            <div class="pricing-card-head">
+                                <span class="pricing-tag">BASIC</span>
+                                <h4 class="pricing-name">Paket Basic</h4>
+                                <div class="pricing-amount">
+                                    <span class="pricing-currency">Rp</span>
+                                    <span class="pricing-total" data-pkg-total>0</span>
+                                </div>
+                                <span class="pricing-note">per proyek · jasa &amp; barang</span>
+                                <div class="pricing-breakdown">
+                                    <span class="pricing-break-row"><span>Jasa</span><b data-pkg-jasa>0</b></span>
+                                    <span class="pricing-break-row"><span>Barang</span><b data-pkg-barang>0</b></span>
+                                </div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Perancangan Topologi LAN (Star)</li>
+                                <li>Konfigurasi Router &amp; Switch L2</li>
+                                <li>Instalasi Kabel &amp; Labeling</li>
+                                <li>Dukungan 1 Bulan</li>
+                            </ul>
+                            <a href="#kontak" class="btn btn-secondary btn-block">Konsultasi Paket</a>
+                        </div>
+
+                        <div class="pricing-card pricing-popular" data-pkg-base="3500000" data-pkg-node="25000" data-pkg-hw="4000000" data-pkg-hwnode="30000">
+                            <div class="pricing-popular-badge">Populer</div>
+                            <div class="pricing-card-head">
+                                <span class="pricing-tag">PRO</span>
+                                <h4 class="pricing-name">Paket Pro</h4>
+                                <div class="pricing-amount">
+                                    <span class="pricing-currency">Rp</span>
+                                    <span class="pricing-total" data-pkg-total>0</span>
+                                </div>
+                                <span class="pricing-note">per proyek · jasa &amp; barang</span>
+                                <div class="pricing-breakdown">
+                                    <span class="pricing-break-row"><span>Jasa</span><b data-pkg-jasa>0</b></span>
+                                    <span class="pricing-break-row"><span>Barang</span><b data-pkg-barang>0</b></span>
+                                </div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Semua fitur Paket Basic</li>
+                                <li>Topologi LAN/WAN &amp; Fiber Optic</li>
+                                <li>Router &amp; Switch L2/L3 (VLAN, QoS)</li>
+                                <li>Monitoring Jaringan Dasar</li>
+                                <li>Dukungan 3 Bulan</li>
+                            </ul>
+                            <a href="#kontak" class="btn btn-primary btn-block">Konsultasi Paket</a>
+                        </div>
+
+                        <div class="pricing-card" data-pkg-base="8000000" data-pkg-node="30000" data-pkg-hw="10000000" data-pkg-hwnode="50000">
+                            <div class="pricing-card-head">
+                                <span class="pricing-tag">ENTERPRISE</span>
+                                <h4 class="pricing-name">Paket Enterprise</h4>
+                                <div class="pricing-amount">
+                                    <span class="pricing-currency">Rp</span>
+                                    <span class="pricing-total" data-pkg-total>0</span>
+                                </div>
+                                <span class="pricing-note">per proyek · jasa &amp; barang</span>
+                                <div class="pricing-breakdown">
+                                    <span class="pricing-break-row"><span>Jasa</span><b data-pkg-jasa>0</b></span>
+                                    <span class="pricing-break-row"><span>Barang</span><b data-pkg-barang>0</b></span>
+                                </div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Semua fitur Paket Pro</li>
+                                <li>Next-Gen Firewall &amp; VPN</li>
+                                <li>IoT Gateway &amp; Server Setup</li>
+                                <li>Monitoring &amp; Alerting 24/7</li>
+                                <li>SLA 99.99%</li>
+                                <li>Dukungan 12 Bulan</li>
+                            </ul>
+                            <a href="#kontak" class="btn btn-secondary btn-block">Konsultasi Paket</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="stats-banner">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-desc">Node Terpasang</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">99.99%</span>
+                        <span class="stat-desc">Target Uptime</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-desc">Klien Perusahaan & Sekolah</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">&lt; 15m</span>
+                        <span class="stat-desc">Response Time Support</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECTION KONTAK (INTERACTIVE CONTACT) -->
+        <section id="kontak" class="contact-section section-padding reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">INTERAKTIF & RESPONSIF</span>
+                    <h2 class="section-title">Konsultasi <span class="gradient-text">Gratis</span> Sekarang</h2>
+                    <p class="section-subtitle">
+                        Kirimkan kebutuhan jaringan Anda. Tim engineer berpengalaman kami siap memberikan analisa dan
+                        solusi terbaik.
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+
+                    <!-- Form Container -->
+                    <div class="glass-card contact-form-card" data-spotlight>
+                        <form id="contact-form" novalidate>
+                            <div class="form-header">
+                                <h3>Formulir Kebutuhan Jaringan</h3>
+                                <p>Isi data di bawah ini untuk respon cepat.</p>
+                            </div>
+
+                            <div class="form-grid">
+                                <!-- Label Above: Nama -->
+                                <div class="form-group">
+                                    <label for="nama" class="form-label">Nama Lengkap</label>
+                                    <input type="text" id="nama" class="form-input" placeholder="Masukkan nama lengkap" required
+                                        autocomplete="name">
+                                    <span class="error-msg">Nama lengkap wajib diisi</span>
+                                </div>
+
+                                <!-- Label Above: Email -->
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Perusahaan / Pribadi</label>
+                                    <input type="email" id="email" class="form-input" placeholder="Masukkan email perusahaan / pribadi" required
+                                        autocomplete="email">
+                                    <span class="error-msg">Masukkan format email yang valid</span>
+                                </div>
+
+                                <!-- Label Above: Jenis Layanan -->
+                                <div class="form-group select-group full-width">
+                                    <label for="layanan-select" class="form-label">Pilih Jenis Layanan</label>
+                                    <select id="layanan-select" class="form-input form-select" required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="Perancangan & Topologi Jaringan">Perancangan & Topologi Jaringan
+                                            (LAN/WAN/FO)</option>
+                                        <option value="Konfigurasi Router & Switch">Konfigurasi Router & Switch L2/L3
+                                        </option>
+                                        <option value="Keamanan & Firewall Jaringan">Keamanan & Firewall Jaringan
+                                        </option>
+                                        <option value="Smart IoT Network & Server Setup">Smart IoT Network & Server
+                                            Setup</option>
+                                        <option value="Audit & Maintenance Jaringan">Audit & Maintenance Jaringan
+                                        </option>
+                                    </select>
+                                    <span class="select-arrow">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </span>
+                                    <span class="error-msg">Silakan pilih salah satu layanan</span>
+                                </div>
+
+                                <!-- Label Above: Pesan -->
+                                <div class="form-group full-width">
+                                    <label for="pesan" class="form-label">Detail Kebutuhan / Deskripsi
+                                        Proyek</label>
+                                    <textarea id="pesan" class="form-input form-textarea" rows="3" placeholder="Masukkan detail kebutuhan / deskripsi proyek"
+                                        required></textarea>
+                                    <span class="error-msg">Pesan penjelasan kebutuhan wajib diisi</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+                                <span class="btn-text">Kirim Pesan Konsultasi</span>
+                                <span class="spinner" id="btn-spinner"></span>
+                                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Simulated Success State Card (Hidden by Default) -->
+                        <div id="form-success" class="form-success-state" style="display: none;">
+                            <div class="success-icon-wrap">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00f2fe"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Pesan Berhasil Terkirim!</h3>
+                            <p class="success-desc">
+                                Terima kasih <strong id="submitted-name">Klien</strong>. Permintaan konsultasi Anda
+                                untuk <span id="submitted-service" class="accent-text">Layanan</span> telah kami terima.
+                                Tim engineer kami akan menghubungi Anda dalam kurun waktu kurang dari 2 jam operasional.
+                            </p>
+                            <div class="ticket-info">
+                                <span>Ref ID: <strong id="ticket-id">#TJKT-8942</strong></span>
+                                <span class="status-badge pulse-green">Priority Queue</span>
+                            </div>
+                            <button id="btn-reset-form" class="btn btn-secondary btn-sm" style="margin-top: 20px;">
+                                Kirim Pesan Lain
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Contact Cards Side -->
+                    <div class="contact-info-cards">
+
+                        <!-- WhatsApp Card -->
+                        <a href="https://wa.me/628126664755" target="_blank" rel="noopener noreferrer"
+                            class="info-card clickable-card" data-spotlight>
+                            <div class="card-icon wa-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="card-details">
+                                <span class="info-label">WhatsApp Direct</span>
+                                <span class="info-value">0812-6666-4755</span>
+                                <span class="info-subtext">Respon cepat 24/7 (Klik untuk Chat)</span>
+                            </div>
+                            <div class="card-arrow">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <div class="info-card" id="email-copy-card" data-spotlight>
+                            <div class="card-icon email-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="card-details">
+                                <span class="info-label">Email Resmi</span>
+                                <span class="info-value" id="email-text">tjktsmart@gmail.com</span>
+                                <span class="info-subtext">Penawaran resmi & konsultasi vendor</span>
+                            </div>
+                            <button class="copy-btn" id="btn-copy-email" title="Salin Email">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span id="copy-tooltip">Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="info-card" data-spotlight>
+                            <div class="card-icon location-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="card-details">
+                                <span class="info-label">Lokasi Operasional</span>
+                                <span class="info-value">Surakarta, Jawa Tengah</span>
+                                <span class="info-subtext">Melayani area Solo Raya & Seluruh Indonesia</span>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Instant Redirect Form Card -->
+                        <div class="glass-card wa-section-card" style="padding: 28px; margin-top: 20px;">
+                            <div class="wa-header">
+                                <div class="wa-badge-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #ffffff;">Konsultasi Cepat
+                                        WhatsApp</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Pesan otomatis langsung
+                                        terhubung ke admin.</p>
+                                </div>
+                            </div>
+
+                            <form id="wa-form" novalidate>
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <input type="text" id="wa-nama" class="form-input" placeholder=" " required
+                                        autocomplete="name">
+                                    <label for="wa-nama" class="floating-label">Nama Lengkap</label>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <input type="tel" id="wa-nomor" class="form-input" placeholder=" " required
+                                        autocomplete="tel">
+                                    <label for="wa-nomor" class="floating-label">Nomor WhatsApp (Contoh:
+                                        0812...)</label>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <input type="email" id="wa-email" class="form-input" placeholder=" " required
+                                        autocomplete="email">
+                                    <label for="wa-email" class="floating-label">Alamat Gmail / Email</label>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <input type="text" id="wa-lokasi" class="form-input" placeholder=" " required
+                                        autocomplete="address-level2">
+                                    <label for="wa-lokasi" class="floating-label">Tempat Tinggal / Lokasi</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-whatsapp btn-block" id="btn-wa-submit">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                                        </path>
+                                    </svg>
+                                    <span>Kirim via WhatsApp</span>
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Kalkulator Estimasi Jasa -->
+                <div class="glass-card price-calculator-card reveal" data-spotlight>
+                    <div class="calc-header">
+                        <span class="section-tag">ESTIMASI TRANSPARAN</span>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 8px;">Kalkulator <span
+                                class="gradient-text">Biaya Jasa</span></h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Hitung estimasi
+                            biaya <strong>jasa</strong> (pengerjaan &amp; konfigurasi) secara instan. Biaya barang /
+                            hardware dihitung terpisah melalui paket layanan.</p>
+                    </div>
+
+                    <div class="calc-grid">
+                        <!-- Kiri: Pilihan -->
+                        <div class="calc-left">
+                            <label style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; display: block;">Pilih
+                                Jenis Jasa</label>
+                            <select id="calc-service" class="form-input calc-select">
+                                <option value="2500000">Perancangan & Topologi Jaringan (LAN/WAN/FO)</option>
+                                <option value="1800000">Konfigurasi Router & Switch L2/L3</option>
+                                <option value="3200000">Keamanan & Firewall Jaringan</option>
+                                <option value="4500000">Smart IoT Network & Server Setup</option>
+                                <option value="1500000">Audit & Maintenance Jaringan</option>
+                            </select>
+
+                            <div class="estimator-slider-group" style="margin-top: 22px;">
+                                <div class="slider-header">
+                                    <span>Jumlah Perangkat / Node:</span>
+                                    <strong id="calc-node-label" class="accent-text">50 Node</strong>
+                                </div>
+                                <input type="range" id="calc-node-slider" class="price-range-slider" min="10" max="500"
+                                    value="50" step="10">
+                            </div>
+
+                            <p style="font-size: 0.78rem; color: var(--text-subtle); margin-top: 18px; line-height: 1.6;">
+                                * Kalkulator ini khusus menghitung <strong
+                                    style="color: var(--accent-cyan);">biaya jasa</strong> (pengerjaan &amp;
+                                konfigurasi). Biaya <strong style="color: var(--accent-cyan);">barang / hardware</strong>
+                                dihitung terpisah melalui paket layanan di atas.
+                            </p>
+                        </div>
+
+                        <!-- Kanan: Ringkasan & Total -->
+                        <div class="calc-right">
+                            <div class="price-total-display">
+                                <div>
+                                    <span style="font-size: 0.8rem; color: var(--text-subtle);">Estimasi Biaya
+                                        Jasa:</span><br>
+                                    <span class="price-val" id="calc-total">Rp 0</span>
+                                    <p style="font-size: 0.72rem; color: var(--text-subtle); margin-top: 8px;">* Estimasi
+                                        jasa awal; biaya barang dihitung terpisah.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" id="calc-submit-btn" style="margin-top: 16px">
+                                <span>Klaim Estimasi via WhatsApp</span>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: REAL NETWORK SPEED TEST (exactly under contact info) -->
+        <section id="speedtest" class="speedtest-section section-padding reveal">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">REAL-TIME NETWORK TELEMETRY</span>
+                    <h2 class="section-title">Speed Test <span class="gradient-text">Jaringan</span></h2>
+                    <p class="section-subtitle">
+                        Ukur kecepatan koneksi internet Anda secara nyata: ping ke Google atau server acak asli,
+                        lalu uji kecepatan unduh (download) & unggah (upload) dalam MB/s.
+                    </p>
+                </div>
+
+                <div class="glass-card speedtest-card" data-spotlight>
+                    <div class="speedtest-serverbar">
+                        <div class="server-info">
+                            <span class="server-label">Server Ping</span>
+                            <strong id="speedtest-server">Memilih server acak...</strong>
+                        </div>
+                        <div class="ip-info">
+                            <span class="server-label">IP Anda</span>
+                            <strong id="speedtest-ip">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="gauge-wrapper">
+                        <svg class="gauge-svg" viewBox="0 0 220 220">
+                            <defs>
+                                <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f2fe"></stop>
+                                    <stop offset="100%" stop-color="#4facfe"></stop>
+                                </linearGradient>
+                            </defs>
+                            <circle class="gauge-bg" cx="110" cy="110" r="90"></circle>
+                            <circle class="gauge-fill" id="gauge-circle" cx="110" cy="110" r="90"></circle>
+                        </svg>
+                        <div class="gauge-center-text">
+                            <span class="gauge-val" id="gauge-speed-num">0.0</span>
+                            <span class="gauge-unit" id="gauge-speed-unit">MB/s</span>
+                        </div>
+                    </div>
+
+                    <div class="speed-metrics-grid">
+                        <div class="metric-card-box">
+                            <span class="metric-label">PING</span>
+                            <span class="metric-card-val" id="val-ping">--</span>
+                        </div>
+                        <div class="metric-card-box">
+                            <span class="metric-label">DOWNLOAD</span>
+                            <span class="metric-card-val accent-text" id="val-download">--</span>
+                        </div>
+                        <div class="metric-card-box">
+                            <span class="metric-label">UPLOAD</span>
+                            <span class="metric-card-val accent-text" id="val-upload">--</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg btn-block btn-speedtest" id="btn-start-speedtest">
+                        <span id="btn-speedtest-text">Mulai Speed Test</span>
+                    </button>
+                    <p class="speedtest-note">
+                        Memakai server nyata (Google / Cloudflare / OVH / dll) lewat HTTPS untuk mengukur koneksi
+                        sesungguhnya perangkat Anda.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CISCO PACKET TRACER MINI NETWORK SIMULATOR -->
+        <div class="glass-card simulator-card reveal" style="margin-top: 40px;">
+            <div class="section-header text-center" style="margin-bottom: 24px;">
+                <span class="section-tag">SIMULATOR KONEKSI</span>
+                <h3 style="font-size: 1.8rem; font-weight: 800;">Cisco Packet Tracer <span class="gradient-text">Mini
+                        Simulator</span></h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Tarik (drag & drop) perangkat ke canvas,
+                    hubungkan kabel, lalu uji ping pengiriman paket antar node.</p>
+            </div>
+
+            <div class="simulator-toolbar">
+                <div class="device-palette">
+                    <div class="palette-device" draggable="true" data-device-type="pc">💻 Client PC</div>
+                    <div class="palette-device" draggable="true" data-device-type="laptop">💻 Laptop</div>
+                    <div class="palette-device" draggable="true" data-device-type="switch">🔀 L2/L3 Switch</div>
+                    <div class="palette-device" draggable="true" data-device-type="router">🌐 Core Router</div>
+                    <div class="palette-device" draggable="true" data-device-type="server">🖥️ Web Server</div>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <span class="cable-type-label" style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-subtle);padding:0 4px;">
+                        🧵 Tipe Kabel:
+                    </span>
+                    <button class="btn btn-secondary btn-sm cable-type-btn" id="btn-cable-straight">➖ Straight-through</button>
+                    <button class="btn btn-secondary btn-sm cable-type-btn" id="btn-cable-crossover">🔀 Crossover</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-wire-mode">🔌 Mode Kabel</button>
+                    <button class="btn btn-primary btn-sm" id="btn-ping-test">⚡ Test Packet Ping</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-reset-canvas">🔄 Reset</button>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="network-canvas"></canvas>
+            </div>
+
+            <div class="simulator-log" id="simulator-console-log">
+                [SYS-READY] Workspace Canvas Aktif. Seret perangkat dari toolbar ke dalam canvas.
+            </div>
+        </div>
+
+        </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING TERMINAL CLI BUTTON -->
+    <button class="cli-float-btn" id="btn-open-cli" title="Buka Developer CLI (Ctrl + ~)">
+        <span>[&gt;_ Terminal]</span>
+    </button>
+
+    <!-- CLI TERMINAL MODAL OVERLAY -->
+    <div id="cli-modal" class="cli-terminal-modal" style="display: none;">
+        <div class="cli-window">
+            <div class="cli-header">
+                <div class="cli-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    TJKT Shell v3.8.0 (type 'help' for commands)
+                </div>
+                <button class="modal-close" id="cli-close-btn"
+                    style="position: static; font-size: 1.4rem;">&times;</button>
+            </div>
+            <div class="cli-body" id="cli-body">
+                <div class="cli-output">Welcome to TJKT Smart Network Interactive Shell.
+                    Type 'help' to list available system commands.
+                    ─────────────────────────────────────────────────────────────</div>
+                <div class="cli-input-line">
+                    <span class="cli-prompt">tjkt-user@core:~$</span>
+                    <input type="text" class="cli-input" id="cli-input" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICE DETAIL & PRICE ESTIMATOR MODAL -->
+    <div id="service-modal" class="modal-overlay" style="display: none;">
+        <div class="glass-card modal-content" style="max-width: 720px;">
+            <button class="modal-close" id="service-modal-close">&times;</button>
+            <div id="service-modal-body">
+                <!-- Dynamically Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SECRET EGG ROOM OVERLAY SCREEN (DELTARUNE EASTER EGG) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- CRT FISHEYE + CHROMATIC ABERRATION (Deltarune NES / Weird Route style) -->
+            <filter id="egg-fisheye" color-interpolation-filters="sRGB">
+                <!-- 1. Chromatic aberration: pecah kanal RGB lalu geser R/B murni horizontal (tanpa kemiringan) -->
+                <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rch"></feColorMatrix>
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gch"></feColorMatrix>
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bch"></feColorMatrix>
+                <feOffset in="rch" dx="2" dy="0" result="rOff"></feOffset>
+                <feOffset in="bch" dx="-2" dy="0" result="bOff"></feOffset>
+                <feBlend in="rOff" in2="gch" mode="screen" result="rg"></feBlend>
+                <feBlend in="rg" in2="bOff" mode="screen" result="ca"></feBlend>
+            </filter>
+        </defs>
+    </svg>
+    <div id="egg-room-screen" style="display: none;">
+        <div class="crt-tv">
+            <div class="crt-bezel">
+                <div class="crt-tube">
+                    <img class="pixel-tree" id="deltarune-tree" src="images/deltarune-prophecy.gif" alt="Prophecy">
+                    <div class="deltarune-dialog" id="deltarune-dialog-box">
+                        ...
+                    </div>
+                </div>
+                <div class="crt-controls">
+                    <span class="crt-led"></span>
+                    <span class="crt-brand">TJKT-99</span>
+                    <span class="crt-speaker"></span>
+                    <span class="crt-knobs"><i></i><i></i></span>
+                </div>
+            </div>
+            <div class="crt-stand"></div>
+        </div>
+        <audio id="egg-music" loop preload="auto" style="display:none;"></audio>
+    </div>
+
+    <!-- SECRET FREE WIFI EGG ROOM OVERLAY SCREEN (DELTARUNE-STYLE EASTER EGG FOR 'egg') -->
+    <div id="egg-wifi-screen" style="display: none;">
+        <div class="crt-tv">
+            <div class="crt-bezel">
+                <div class="crt-tube">
+                    <img class="pixel-tree" id="wifi-tree" src="images/tree-deltarune.gif" alt="Free WiFi">
+                    <div class="deltarune-dialog deltarune-dialog-lg" id="wifi-dialog-box">
+                        ...
+                    </div>
+                    <div class="deltarune-choices" id="wifi-choices">
+                        <div class="deltarune-dialog deltarune-dialog-lg deltarune-choice" id="wifi-choice-yes">Yes</div>
+                        <div class="deltarune-dialog deltarune-dialog-lg deltarune-choice" id="wifi-choice-no">No</div>
+                    </div>
+                </div>
+                <div class="crt-controls">
+                    <span class="crt-led"></span>
+                    <span class="crt-brand">TJKT-99</span>
+                    <span class="crt-speaker"></span>
+                    <span class="crt-knobs"><i></i><i></i></span>
+                </div>
+            </div>
+            <div class="crt-stand"></div>
+        </div>
+        <div class="deltarune-dialog deltarune-dialog-goodbye" id="wifi-goodbye-box" style="display: none;">Goodbye.</div>
+        <audio id="egg-wifi-music" loop preload="auto" style="display:none;"></audio>
+    </div>
+
+    <!-- AI CHAT ASSISTANT DRAWER -->
+    <div class="ai-chat-backdrop" id="ai-chat-backdrop"></div>
+    <aside class="ai-chat-drawer" id="ai-chat-drawer" aria-label="AI Asisten TJKT">
+        <div class="ai-chat-header">
+            <div class="ai-chat-brand">
+                <div class="ai-chat-avatar">
+                    <svg class="ai-logo-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-chat" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#ai-grad-chat)"></circle>
+                        <ellipse class="ai-logo-orbit" cx="12" cy="12" rx="10.4" ry="4.3" stroke="#00f2fe"
+                            stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.9"></ellipse>
+                        <line x1="5.9" y1="7.9" x2="12" y2="12" stroke="#00f2fe" stroke-width="0.9" opacity="0.7"></line>
+                        <line x1="18.1" y1="14.1" x2="12" y2="12" stroke="#4facfe" stroke-width="0.9" opacity="0.7"></line>
+                        <circle cx="4.6" cy="6.6" r="1.7" fill="#00f2fe"></circle>
+                        <circle cx="19.4" cy="15.4" r="1.7" fill="#4facfe"></circle>
+                        <circle cx="18" cy="4.4" r="1.2" fill="#7dfbff"></circle>
+                        <circle cx="6.4" cy="18.6" r="1.2" fill="#7dfbff"></circle>
+                        <path d="M20.3 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#00f2fe"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="ai-chat-name">TJKT AI Asisten</div>
+                    <div class="ai-chat-status"><span class="ai-status-dot"></span> Online</div>
+                </div>
+            </div>
+            <button class="ai-chat-close" id="ai-chat-close" title="Tutup">&times;</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages"></div>
+        <div class="ai-chat-typing" id="ai-chat-typing" style="display:none;">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+        </div>
+        <form class="ai-chat-inputbar" id="ai-chat-form">
+            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Tanya apa saja..." autocomplete="off">
+            <button type="submit" class="ai-chat-send" title="Kirim">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#beranda" class="brand-logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                            <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                            <path d="M12 13v3"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+                </a>
+                <p class="footer-desc">
+                    Penyedia solusi jaringan terpadu, konfigurasi router enterprise, & keamanan jaringan siber modern.
+                </p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#layanan">Layanan Bento</a></li>
+                    <li><a href="#kontak">Konsultasi Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-tech">
+                <h4>Sertifikasi & Standard</h4>
+                <div class="tech-pills">
+                    <span>Cisco CCNA/CCNP</span>
+                    <span>MikroTik MTCNA/MTCRE</span>
+                    <span>Ubiquiti UEWA</span>
+                    <span>ISO/IEC 27001</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <div class="container">
+                <p>&copy; 2026 TJKT Smart Network. Semua hak dilindungi. Designed with Framer Aesthetic.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript External -->
+    <script src="script.js"></script>
+</body>
+
+</html>

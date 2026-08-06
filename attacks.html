@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Cybersecurity & Network Attack Center - Ensiklopedi Serangan Siber, Threat Intelligence Map, dan Solusi Mitigasi Jaringan Enterprise dari TJKT Smart Network.">
+    <title>Cybersecurity & Network Attack Center | TJKT Smart Network</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="attacks-page">
+
+    <!-- Background Ambient Glow & Cyber Grid -->
+    <div class="bg-grid-overlay"></div>
+
+    <!-- Cursor-Following Background Tile Highlight -->
+    <div id="bg-tile-highlight"></div>
+    <div class="ambient-glow glow-cyber-1"></div>
+    <div class="ambient-glow glow-cyber-2"></div>
+
+    <!-- Header & Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html#beranda" class="brand-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                        <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                        <path d="M12 13v3"></path>
+                    </svg>
+                </div>
+                <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html#beranda" class="nav-link">Beranda</a></li>
+                    <li><a href="index.html#layanan" class="nav-link">Layanan</a></li>
+                    <li><a href="attacks.html" class="nav-link active">Attack Center</a></li>
+                    <li><a href="learning.html" class="nav-link">Belajar Jaringan</a></li>
+                    <li><a href="index.html#kontak" class="nav-link">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-sm btn-ai" id="btn-toggle-chat" title="Buka AI Asisten">
+                    <svg class="ai-logo-svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-nav" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#ai-grad-nav)"></circle>
+                        <ellipse class="ai-logo-orbit" cx="12" cy="12" rx="10.4" ry="4.3" stroke="#00f2fe"
+                            stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.9"></ellipse>
+                        <line x1="5.9" y1="7.9" x2="12" y2="12" stroke="#00f2fe" stroke-width="0.9" opacity="0.7"></line>
+                        <line x1="18.1" y1="14.1" x2="12" y2="12" stroke="#4facfe" stroke-width="0.9" opacity="0.7"></line>
+                        <circle cx="4.6" cy="6.6" r="1.7" fill="#00f2fe"></circle>
+                        <circle cx="19.4" cy="15.4" r="1.7" fill="#4facfe"></circle>
+                        <circle cx="18" cy="4.4" r="1.2" fill="#7dfbff"></circle>
+                        <circle cx="6.4" cy="18.6" r="1.2" fill="#7dfbff"></circle>
+                        <path d="M20.3 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#00f2fe"></path>
+                    </svg>
+                    <span>Asisten AI</span>
+                </button>
+                <a href="index.html#beranda" class="btn btn-sm btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Kembali ke Utama</span>
+                </a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. ATTACKS HERO SECTION -->
+        <section class="attacks-hero-section">
+            <div class="container text-center">
+                <div class="badge-pill badge-red">
+                    <span class="badge-dot pulse-red"></span>
+                    <span class="badge-text">Cyber Threat Intelligence Hub</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Pusat Analisis & <br>
+                    <span class="gradient-text-red">Ensiklopedi Serangan Siber</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Pelajari anatomi vektor serangan jaringan modern, tingkat risiko bahaya, dan metode mitigasi
+                    otomatis berbasis AI dari TJKT Smart Network.
+                </p>
+
+                <!-- Live Counter Stats Banner -->
+                <div class="threat-counter-grid">
+                    <div class="counter-card">
+                        <span class="counter-label">Serangan Terdeteksi (24 Jam)</span>
+                        <span class="counter-number" id="live-attack-counter">14,892,305</span>
+                        <span class="counter-subtext">+128 serangan/detik</span>
+                    </div>
+                    <div class="counter-card">
+                        <span class="counter-label">Tingkat Mitigasi Berhasil</span>
+                        <span class="counter-number gradient-text">99.98%</span>
+                        <span class="counter-subtext">Zero-Day Defense Active</span>
+                    </div>
+                    <div class="counter-card">
+                        <span class="counter-label">Rata-Rata Waktu Blokir</span>
+                        <span class="counter-number accent-text">&lt; 12 ms</span>
+                        <span class="counter-subtext">Automated Anycast Filter</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EDUCATIVE CYBER ATTACKS SECTION (BENTO / CARD GRID) -->
+        <section class="section-padding section-cyber-encyclopedia">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag section-tag-red">ENCYCLOPEDIA</span>
+                    <h2 class="section-title">Anatomi & Mitigation <span class="gradient-text-red">Vektor
+                            Serangan</span></h2>
+                    <p class="section-subtitle">
+                        Eksplorasi modul edukasi keamanan siber di bawah ini untuk memahami dampak dan solusi pencegahan
+                        terukur.
+                    </p>
+
+                    <!-- Filter Buttons -->
+                    <div class="attack-filter-bar">
+                        <button class="filter-btn active" data-filter="all">Semua Serangan</button>
+                        <button class="filter-btn" data-filter="critical">Critical (Kritis)</button>
+                        <button class="filter-btn" data-filter="high">High (Tinggi)</button>
+                        <button class="filter-btn" data-filter="medium">Medium</button>
+                    </div>
+                </div>
+
+                <!-- Attack Cards Grid -->
+                <div class="attack-cards-grid" id="attack-grid">
+
+                    <!-- Attack 1: DDoS -->
+                    <div class="attack-card bento-card" data-severity="critical" data-spotlight>
+                        <div class="bento-glow red-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-red">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-critical">
+                                <span class="severity-dot"></span>
+                                CRITICAL (9.8/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">DDoS Attack (Distributed Denial of Service)</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-critical" style="width: 98%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Penyerang mengerahkan ribuan perangkat terinfeksi (Botnet) untuk membanjiri server atau
+                                bandwidth router target dengan lalu lintas buatan (SYN/UDP Flood), menyebabkan jaringan
+                                *down* total.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Pemasangan Anycast DDoS Scrubbing Center, pembatasan *Rate Limiting*, SYN Cookie
+                                validation pada Router L3, serta pembersihan trafik mencurigakan otomatis secara
+                                *real-time*.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="ddos">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 2: Phishing -->
+                    <div class="attack-card bento-card" data-severity="high" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-cyan">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-high">
+                                <span class="severity-dot"></span>
+                                HIGH (8.5/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">Phishing & Social Engineering</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-high" style="width: 85%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Rekayasa sosial melalui pesan/email palsu menyerupai institusi resmi untuk memanipulasi
+                                korban agar menyerahkan kata sandi, kredensial login VPN, atau kunci akses privat.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Implementasi AI Secure Email Gateway, protokol validasi DMARC/DKIM/SPF, otentikasi
+                                multi-faktor (MFA Hardware Token), dan *Security Awareness Training*.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="phishing">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 3: Man-in-the-Middle -->
+                    <div class="attack-card bento-card" data-severity="high" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-purple">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-high">
+                                <span class="severity-dot"></span>
+                                HIGH (8.8/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">Man-in-the-Middle (MitM) & Sniffing</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-high" style="width: 88%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Penyerang memotong komunikasi antara dua perangkat di jaringan lokal (melalui ARP
+                                Poisoning atau Wi-Fi Rogue) untuk memantau, menyadap, atau merubah isi paket data
+                                sensitif.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Penerapan Dynamic ARP Inspection (DAI), Port Security pada Switch L2, penguncian TLS
+                                1.3/HTTPS strictly, dan enkripsi terisolasi via WireGuard VPN.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="mitm">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 4: Ransomware -->
+                    <div class="attack-card bento-card" data-severity="critical" data-spotlight>
+                        <div class="bento-glow red-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-red">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-critical">
+                                <span class="severity-dot"></span>
+                                CRITICAL (9.9/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">Ransomware & Malware Injection</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-critical" style="width: 99%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Malware menginfeksi server lalu mengenskripsi seluruh berkas kritikal secara paksa.
+                                Peretas kemudian menuntut pembayaran tebusan (*ransom*) dengan ancaman penghapusan data
+                                permanen.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Implementasi Next-Gen Firewall (NGFW) dengan sistem Intrusion Prevention (IPS), isolasi
+                                mikro-segmentasi VLAN, dan sistem cadangan data otomatis (*Air-Gapped Immutable
+                                Backup*).
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="ransomware">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 5: SQLi & XSS -->
+                    <div class="attack-card bento-card" data-severity="medium" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-cyan">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-medium">
+                                <span class="severity-dot"></span>
+                                MEDIUM (8.2/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">SQL Injection & Cross-Site Scripting (XSS)</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-medium" style="width: 82%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Menyuntikkan perintah basis data atau skrip jahat melalui form input aplikasi yang tidak
+                                tersanitasi untuk mencuri basis data atau mengeksekusi aksi ilegal pada browser
+                                pengguna.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Penggunaan Web Application Firewall (WAF) Layer 7, enkapsulasi query SQL berpola
+                                (*Prepared Statements*), dan validasi sanitasi input ketat pada setiap portal web.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="sqli">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 6: IP / DNS Spoofing -->
+                    <div class="attack-card bento-card" data-severity="high" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-purple">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-high">
+                                <span class="severity-dot"></span>
+                                HIGH (8.6/10)
+                            </div>
+                        </div>
+
+                        <h3 class="attack-title">IP & DNS Spoofing / Cache Poisoning</h3>
+
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-high" style="width: 86%;"></div>
+                        </div>
+
+                        <div class="attack-section-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Cara Kerja Serangan
+                            </h4>
+                            <p>
+                                Penyerang memalsukan alamat IP header atau mengacaukan resolver cache DNS agar lalu
+                                lintas pengguna dialihkan ke server tiruan/jahat tanpa disadari.
+                            </p>
+                        </div>
+
+                        <div class="attack-section-block solution-block">
+                            <h4>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                Solusi Pencegahan TJKT
+                            </h4>
+                            <p>
+                                Penerapan DNSSEC (DNS Security Extensions), anti-spoofing filter BCP 38 pada gateway
+                                router, serta pengaktifan Unicast Reverse Path Forwarding (uRPF).
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="dns-spoofing">
+                            Detail Mitigasi Full
+                        </button>
+                    </div>
+
+                    <!-- Attack 7: Zero-Day Exploits (NEW) -->
+                    <div class="attack-card bento-card" data-severity="critical" data-spotlight>
+                        <div class="bento-glow red-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-red">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-critical">
+                                <span class="severity-dot"></span>
+                                CRITICAL (9.9/10)
+                            </div>
+                        </div>
+                        <h3 class="attack-title">Zero-Day Exploits</h3>
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-critical" style="width: 99%;"></div>
+                        </div>
+                        <div class="attack-section-block">
+                            <h4>Cara Kerja Serangan</h4>
+                            <p>Eksploitasi kerentanan perangkat lunak atau firmware yang belum diketahui atau belum
+                                dibuatkan patch resminya oleh vendor.</p>
+                        </div>
+                        <div class="attack-section-block solution-block">
+                            <h4>Solusi Pencegahan TJKT</h4>
+                            <p>Virtual Patching via WAF Layer 7, AI Behavior Anomaly Sandbox, dan isolasi jaringan
+                                mikrosegmentasi.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="zeroday">Detail Mitigasi
+                            Full</button>
+                    </div>
+
+                    <!-- Attack 8: Brute Force & Credential Stuffing (NEW) -->
+                    <div class="attack-card bento-card" data-severity="high" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-purple">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-high">
+                                <span class="severity-dot"></span>
+                                HIGH (8.7/10)
+                            </div>
+                        </div>
+                        <h3 class="attack-title">Brute Force & Credential Stuffing</h3>
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-high" style="width: 87%;"></div>
+                        </div>
+                        <div class="attack-section-block">
+                            <h4>Cara Kerja Serangan</h4>
+                            <p>Mencoba jutaan kombinasi username & password secara otomatis atau menggunakan database
+                                kredensial bocor untuk mengambil alih akun.</p>
+                        </div>
+                        <div class="attack-section-block solution-block">
+                            <h4>Solusi Pencegahan TJKT</h4>
+                            <p>Fail2ban Rate Limiting, CAPTCHA tantangan dinamis, dan pembatasan percobaan login pada
+                                SSH/RDP/VPN.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="bruteforce">Detail Mitigasi
+                            Full</button>
+                    </div>
+
+                    <!-- Attack 9: ARP Poisoning & Evil Twin Wi-Fi (NEW) -->
+                    <div class="attack-card bento-card" data-severity="high" data-spotlight>
+                        <div class="bento-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-cyan">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-high">
+                                <span class="severity-dot"></span>
+                                HIGH (8.4/10)
+                            </div>
+                        </div>
+                        <h3 class="attack-title">ARP Poisoning & Evil Twin Wi-Fi</h3>
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-high" style="width: 84%;"></div>
+                        </div>
+                        <div class="attack-section-block">
+                            <h4>Cara Kerja Serangan</h4>
+                            <p>Mendirikan Access Point palsu dengan SSID identik untuk menjebak perangkat pengguna dan
+                                memalsukan tabel MAC/IP address.</p>
+                        </div>
+                        <div class="attack-section-block solution-block">
+                            <h4>Solusi Pencegahan TJKT</h4>
+                            <p>WIPS (Wireless Intrusion Prevention System), 802.1X Enterprise Authentication, dan DAI
+                                pada L2 Switch.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="eviltwin">Detail Mitigasi
+                            Full</button>
+                    </div>
+
+                    <!-- Attack 10: BGP Hijacking & Session Hijacking (NEW) -->
+                    <div class="attack-card bento-card" data-severity="critical" data-spotlight>
+                        <div class="bento-glow red-glow"></div>
+                        <div class="attack-card-header">
+                            <div class="attack-icon-box icon-red">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="severity-badge severity-critical">
+                                <span class="severity-dot"></span>
+                                CRITICAL (9.5/10)
+                            </div>
+                        </div>
+                        <h3 class="attack-title">BGP Hijacking & Session Hijacking</h3>
+                        <div class="severity-meter">
+                            <div class="meter-bar meter-critical" style="width: 95%;"></div>
+                        </div>
+                        <div class="attack-section-block">
+                            <h4>Cara Kerja Serangan</h4>
+                            <p>Membajak pengumuman awalan IP (IP Prefix) pada tabel BGP internet untuk membelokkan
+                                trafik global ke AS (Autonomous System) palsu.</p>
+                        </div>
+                        <div class="attack-section-block solution-block">
+                            <h4>Solusi Pencegahan TJKT</h4>
+                            <p>Implementasi RPKI (Resource Public Key Infrastructure) Route Origin Validation & BGP
+                                Route Leak Protection.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-detail" data-attack="bgphijack">Detail Mitigasi
+                            Full</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECTION GLOBAL THREAT INTELLIGENCE & INTERACTIVE MAP -->
+        <section class="section-padding threat-map-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">REAL-TIME TELEMETRY</span>
+                    <h2 class="section-title">Global Threat <span class="gradient-text">Intelligence Map</span></h2>
+                    <p class="section-subtitle">
+                        Pantau simulasi telemetri ancaman siber global dan proteksi aktif server TJKT Smart Network di
+                        berbagai node dunia.
+                    </p>
+                </div>
+
+                <!-- Interactive SVG Map Widget Container -->
+                <div class="glass-card threat-map-card">
+                    <div class="map-card-header">
+                        <div class="map-status">
+                            <span class="status-badge pulse-green">TJKT Global SOC Online</span>
+                            <span class="map-meta">Active Nodes: 6 Regional Hubs</span>
+                        </div>
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="legend-dot dot-red"></span> Serangan
+                                Terdeteksi</span>
+                            <span class="legend-item"><span class="legend-dot dot-cyan"></span> Node TJKT
+                                Mitigasi</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG World Map Wrapper -->
+                    <div class="world-map-wrapper">
+                        <!-- Stylized SVG World Map Base -->
+                        <svg class="svg-world-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Realistic World Map Base (Natural Earth 110m, equirectangular) -->
+                            <image href="images/world-map.svg" x="0" y="0" width="1000" height="500" preserveAspectRatio="xMidYMid meet" />
+
+                            <!-- Animated Attack Beams (Arcs) -->
+                            <path class="attack-arc arc-1" d="M 294 137 Q 405 45 524 111" />
+                            <path class="attack-arc arc-2" d="M 888 151 Q 700 75 524 111" />
+                            <path class="attack-arc arc-3" d="M 371 315 Q 590 205 808 271" />
+
+                            <!-- Interactive Pulsing Map Nodes -->
+                            <!-- Node 1: North America (US-East) -->
+                            <g class="map-node-group" data-location="US-East (New York)"
+                                data-attack="UDP Flood 380 Gbps" data-status="Mitigated (Anycast)" data-x="294"
+                                data-y="137">
+                                <circle cx="294" cy="137" r="14" class="node-pulse red" />
+                                <circle cx="294" cy="137" r="5" class="node-core red" />
+                            </g>
+
+                            <!-- Node 2: Europe (Frankfurt Hub) -->
+                            <g class="map-node-group" data-location="Europe (Frankfurt)"
+                                data-attack="SYN Flood & Ransomware Payload" data-status="Blocked by NGFW IPS"
+                                data-x="524" data-y="111">
+                                <circle cx="524" cy="111" r="16" class="node-pulse cyan" />
+                                <circle cx="524" cy="111" r="6" class="node-core cyan" />
+                            </g>
+
+                            <!-- Node 3: East Asia (Tokyo) -->
+                            <g class="map-node-group" data-location="Asia East (Tokyo)"
+                                data-attack="DNS Cache Poisoning" data-status="DNSSEC Protected" data-x="888"
+                                data-y="151">
+                                <circle cx="888" cy="151" r="14" class="node-pulse red" />
+                                <circle cx="888" cy="151" r="5" class="node-core red" />
+                            </g>
+
+                            <!-- Node 4: Indonesia (TJKT Surakarta HQ) -->
+                            <g class="map-node-group active-hq" data-location="TJKT Surakarta HQ (Indonesia)"
+                                data-attack="System Nominal - 0 Breach" data-status="Core Shield Operational"
+                                data-x="808" data-y="271">
+                                <circle cx="808" cy="271" r="20" class="node-pulse cyan" />
+                                <circle cx="808" cy="271" r="7" class="node-core cyan" />
+                            </g>
+
+                            <!-- Node 5: South America (Sao Paulo) -->
+                            <g class="map-node-group" data-location="South America (Sao Paulo)"
+                                data-attack="Credential Brute Force" data-status="IP Banned (Fail2ban)" data-x="371"
+                                data-y="315">
+                                <circle cx="371" cy="315" r="12" class="node-pulse red" />
+                                <circle cx="371" cy="315" r="4" class="node-core red" />
+                            </g>
+
+                            <!-- Node 6: Australia (Sydney) -->
+                            <g class="map-node-group" data-location="Australia (Sydney)"
+                                data-attack="HTTP Layer 7 Flood" data-status="Scrubbed by WAF" data-x="920"
+                                data-y="344">
+                                <circle cx="920" cy="344" r="12" class="node-pulse cyan" />
+                                <circle cx="920" cy="344" r="4" class="node-core cyan" />
+                            </g>
+                        </svg>
+
+                        <!-- Floating Node Info Tooltip Card -->
+                        <div id="map-tooltip" class="map-tooltip-card" style="display: none;">
+                            <div class="tooltip-header">
+                                <span id="tooltip-location" class="tooltip-title">Location</span>
+                                <span id="tooltip-badge" class="status-badge">Status</span>
+                            </div>
+                            <div class="tooltip-body">
+                                <div>Vector: <strong id="tooltip-attack">Attack Vector</strong></div>
+                                <div>Latency: <strong>0.8ms</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Threat Log Stream Console -->
+                    <div class="threat-log-console">
+                        <div class="console-title">
+                            <span class="console-dot"></span>
+                            Live System Event Feed Stream
+                        </div>
+                        <div class="console-feed" id="threat-console-feed">
+                            <div class="feed-item"><span class="time">[10:29:12]</span> <span
+                                    class="tag tag-red">[BLOCKED]</span> DDoS SYN-Flood 410Gbps targeted to Gateway
+                                103.14.22.1 -> Mitigated in 0.4s</div>
+                            <div class="feed-item"><span class="time">[10:29:05]</span> <span
+                                    class="tag tag-cyan">[PASS]</span> DMARC Email Check Passed for Enterprise Tenant
+                                #8841</div>
+                            <div class="feed-item"><span class="time">[10:28:49]</span> <span
+                                    class="tag tag-red">[BLOCKED]</span> Malicious SQLi Query Attempt on Port 443 -> IP
+                                185.220.101.4 Blacklisted</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- 4. MINI-GAME INTERAKTIF SECTION -->
+            <section id="game-defender" class="section-padding game-section reveal">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="section-tag section-tag-red">SIMULATOR COMMAND CENTER</span>
+                        <h2 class="section-title">Cybersecurity & <span class="gradient-text-red">Vulnerability
+                                Defender</span></h2>
+                        <p class="section-subtitle">
+                            Uji ketangkasan dan pengetahuan Anda dalam mengatasi ancaman serangan jaringan siber secara
+                            real-time.
+                        </p>
+                    </div>
+
+                    <div class="game-terminal-container" id="game-container">
+                        <!-- Game Terminal Header Status Bar -->
+                        <div class="game-terminal-header">
+                            <div class="game-stat-item">
+                                <span style="color: var(--text-subtle);">Server Integrity:</span>
+                                <div class="health-bar-wrapper">
+                                    <div class="health-bar-fill" id="game-health-fill" style="width: 100%;"></div>
+                                </div>
+                                <span id="game-health-text" style="color: #27c93f; font-weight: 800;">100%</span>
+                            </div>
+
+                            <div class="game-stats-group">
+                                <div class="game-stat-item">
+                                    <span style="color: var(--text-subtle);">Score:</span>
+                                    <span id="game-score" class="accent-text"
+                                        style="font-size: 1.1rem; font-weight: 800;">0</span>
+                                </div>
+                                <div class="game-stat-item">
+                                    <span class="status-badge" id="game-wave-badge">Wave 1 / 5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Game Terminal Body -->
+                        <div class="game-terminal-body" id="game-body">
+                            <!-- Scenario Threat Box -->
+                            <div class="game-scenario-card">
+                                <span class="scenario-badge" id="scenario-type">⚠️ ATTACK DETECTED</span>
+                                <div class="scenario-text" id="scenario-desc">
+                                    Memuat simulasi ancaman jaringan...
+                                </div>
+                            </div>
+
+                            <!-- Action Options Buttons Grid -->
+                            <div class="game-options-grid" id="game-options-container">
+                                <!-- Populated via JS -->
+                            </div>
+
+                            <!-- Educational Feedback Box -->
+                            <div class="game-feedback-box" id="game-feedback">
+                                <!-- Feedback text -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+    </main>
+
+    <!-- Modal Detail Attack (Popup Window) -->
+    <div id="attack-modal" class="modal-overlay" style="display: none;">
+        <div class="glass-card modal-content">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING TERMINAL CLI BUTTON -->
+    <button class="cli-float-btn" id="btn-open-cli" title="Buka Developer CLI (Ctrl + ~)">
+        <span>[&gt;_ Terminal]</span>
+    </button>
+
+    <!-- CLI TERMINAL MODAL OVERLAY -->
+    <div id="cli-modal" class="cli-terminal-modal" style="display: none;">
+        <div class="cli-window">
+            <div class="cli-header">
+                <div class="cli-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    TJKT Shell v3.8.0 (type 'help' for commands)
+                </div>
+                <button class="modal-close" id="cli-close-btn"
+                    style="position: static; font-size: 1.4rem;">&times;</button>
+            </div>
+            <div class="cli-body" id="cli-body">
+                <div class="cli-output">Welcome to TJKT Smart Network Interactive Shell.
+                    Type 'help' to list available system commands.
+                    ─────────────────────────────────────────────────────────────</div>
+                <div class="cli-input-line">
+                    <span class="cli-prompt">tjkt-user@core:~$</span>
+                    <input type="text" class="cli-input" id="cli-input" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECRET EGG ROOM OVERLAY SCREEN (DELTARUNE EASTER EGG) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- CRT FISHEYE + CHROMATIC ABERRATION (Deltarune NES / Weird Route style) -->
+            <filter id="egg-fisheye" color-interpolation-filters="sRGB">
+                <!-- 1. Chromatic aberration: pecah kanal RGB lalu geser R/B murni horizontal (tanpa kemiringan) -->
+                <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rch"></feColorMatrix>
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gch"></feColorMatrix>
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bch"></feColorMatrix>
+                <feOffset in="rch" dx="2" dy="0" result="rOff"></feOffset>
+                <feOffset in="bch" dx="-2" dy="0" result="bOff"></feOffset>
+                <feBlend in="rOff" in2="gch" mode="screen" result="rg"></feBlend>
+                <feBlend in="rg" in2="bOff" mode="screen" result="ca"></feBlend>
+            </filter>
+        </defs>
+    </svg>
+    <div id="egg-room-screen" style="display: none;">
+        <div class="crt-tv">
+            <div class="crt-bezel">
+                <div class="crt-tube">
+                    <img class="pixel-tree" id="deltarune-tree" src="images/deltarune-prophecy.gif" alt="Prophecy">
+                    <div class="deltarune-dialog" id="deltarune-dialog-box">
+                        ...
+                    </div>
+                </div>
+                <div class="crt-controls">
+                    <span class="crt-led"></span>
+                    <span class="crt-brand">TJKT-99</span>
+                    <span class="crt-speaker"></span>
+                    <span class="crt-knobs"><i></i><i></i></span>
+                </div>
+            </div>
+            <div class="crt-stand"></div>
+        </div>
+        <audio id="egg-music" loop preload="auto" style="display:none;"></audio>
+    </div>
+
+    <!-- SECRET FREE WIFI EGG ROOM OVERLAY SCREEN (DELTARUNE-STYLE EASTER EGG FOR 'egg') -->
+    <div id="egg-wifi-screen" style="display: none;">
+        <div class="crt-tv">
+            <div class="crt-bezel">
+                <div class="crt-tube">
+                    <img class="pixel-tree" id="wifi-tree" src="images/tree-deltarune.gif" alt="Free WiFi">
+                    <div class="deltarune-dialog deltarune-dialog-lg" id="wifi-dialog-box">
+                        ...
+                    </div>
+                    <div class="deltarune-choices" id="wifi-choices">
+                        <div class="deltarune-dialog deltarune-dialog-lg deltarune-choice" id="wifi-choice-yes">Yes</div>
+                        <div class="deltarune-dialog deltarune-dialog-lg deltarune-choice" id="wifi-choice-no">No</div>
+                    </div>
+                </div>
+                <div class="crt-controls">
+                    <span class="crt-led"></span>
+                    <span class="crt-brand">TJKT-99</span>
+                    <span class="crt-speaker"></span>
+                    <span class="crt-knobs"><i></i><i></i></span>
+                </div>
+            </div>
+            <div class="crt-stand"></div>
+        </div>
+        <div class="deltarune-dialog deltarune-dialog-goodbye" id="wifi-goodbye-box" style="display: none;">Goodbye.</div>
+        <audio id="egg-wifi-music" loop preload="auto" style="display:none;"></audio>
+    </div>
+
+    <!-- AI CHAT ASSISTANT DRAWER -->
+    <div class="ai-chat-backdrop" id="ai-chat-backdrop"></div>
+    <aside class="ai-chat-drawer" id="ai-chat-drawer" aria-label="AI Asisten TJKT">
+        <div class="ai-chat-header">
+            <div class="ai-chat-brand">
+                <div class="ai-chat-avatar">
+                    <svg class="ai-logo-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-chat" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#ai-grad-chat)"></circle>
+                        <ellipse class="ai-logo-orbit" cx="12" cy="12" rx="10.4" ry="4.3" stroke="#00f2fe"
+                            stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.9"></ellipse>
+                        <line x1="5.9" y1="7.9" x2="12" y2="12" stroke="#00f2fe" stroke-width="0.9" opacity="0.7"></line>
+                        <line x1="18.1" y1="14.1" x2="12" y2="12" stroke="#4facfe" stroke-width="0.9" opacity="0.7"></line>
+                        <circle cx="4.6" cy="6.6" r="1.7" fill="#00f2fe"></circle>
+                        <circle cx="19.4" cy="15.4" r="1.7" fill="#4facfe"></circle>
+                        <circle cx="18" cy="4.4" r="1.2" fill="#7dfbff"></circle>
+                        <circle cx="6.4" cy="18.6" r="1.2" fill="#7dfbff"></circle>
+                        <path d="M20.3 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#00f2fe"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="ai-chat-name">TJKT AI Asisten</div>
+                    <div class="ai-chat-status"><span class="ai-status-dot"></span> Online</div>
+                </div>
+            </div>
+            <button class="ai-chat-close" id="ai-chat-close" title="Tutup">&times;</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages"></div>
+        <div class="ai-chat-typing" id="ai-chat-typing" style="display:none;">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+        </div>
+        <form class="ai-chat-inputbar" id="ai-chat-form">
+            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Tanya apa saja..." autocomplete="off">
+            <button type="submit" class="ai-chat-send" title="Kirim">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html#beranda" class="brand-logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                            <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                            <path d="M12 13v3"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+                </a>
+                <p class="footer-desc">
+                    Pusat Edukasi & Threat Intelligence Keamanan Siber Jaringan Enterprise.
+                </p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="index.html#beranda">Beranda Utama</a></li>
+                    <li><a href="index.html#layanan">Layanan Bento</a></li>
+                    <li><a href="attacks.html">Attack Center</a></li>
+                    <li><a href="index.html#kontak">Konsultasi Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-tech">
+                <h4>Sertifikasi & Standard</h4>
+                <div class="tech-pills">
+                    <span>CISSP Certified</span>
+                    <span>CEH (Certified Ethical Hacker)</span>
+                    <span>ISO/IEC 27001</span>
+                    <span>NIST Framework</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <div class="container">
+                <p>&copy; 2026 TJKT Smart Network. All Rights Reserved. Cybersecurity Attack Intelligence Hub.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript External -->
+    <script src="script.js"></script>
+</body>
+
+</html>
