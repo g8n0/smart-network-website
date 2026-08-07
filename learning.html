@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Pusat Belajar Jaringan Komputer - Pelajari dasar-dasar networking dengan cara yang sederhana dan interaktif: Ethernet, Router, Laptop, PC, Kabel, Fiber Optik, dan IP Address.">
+    <title>Pusat Belajar Jaringan | TJKT Smart Network</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =============================================================
+           PUSAT BELAJAR JARINGAN — page-scoped styles
+           ============================================================= */
+        .learning-page {
+            --lr-accent: #4facfe;
+            --lr-green: #25D366;
+        }
+
+        .learning-hero {
+            padding-top: calc(var(--header-height) + 60px);
+            padding-bottom: 60px;
+        }
+
+        .tl-counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 44px;
+        }
+
+        .tl-counter-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .tl-counter-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(79, 172, 254, 0.4);
+        }
+
+        /* Sticky chapter navigation */
+        .chapter-nav {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 400;
+            background: rgba(5, 5, 8, 0.85);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 0;
+        }
+
+        .chapter-nav-list {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            flex-wrap: wrap;
+            scrollbar-width: thin;
+        }
+
+        .chapter-chip {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .chapter-chip:hover,
+        .chapter-chip.active {
+            color: #fff;
+            background: rgba(79, 172, 254, 0.15);
+            border-color: rgba(79, 172, 254, 0.45);
+        }
+
+        /* Module / section */
+        .learn-module {
+            position: relative;
+        }
+
+        /* Keep materials flowing tightly instead of stacking as disconnected
+           blocks — trim the heavy 100px vertical padding each module inherited
+           from .section-padding. */
+        .learn-module.section-padding {
+            padding: 48px 0 64px;
+        }
+
+        /* Decorative divider between materials (network "node" motif) */
+        .learn-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            max-width: 520px;
+            margin: 4px auto 0;
+            padding: 8px 16px;
+        }
+
+        .ld-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.55));
+        }
+
+        .ld-line:last-child {
+            background: linear-gradient(270deg, transparent, rgba(37, 211, 102, 0.55));
+        }
+
+        .ld-node {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--lr-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(79, 172, 254, 0.35);
+        }
+
+        .ld-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--lr-green);
+            box-shadow: 0 0 8px var(--lr-green);
+        }
+
+        .learn-module-header {
+            margin-bottom: 12px;
+        }
+
+        .learn-module-num {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--lr-accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .learn-module-num .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lr-accent);
+            box-shadow: 0 0 12px var(--lr-accent);
+        }
+
+        /* Explainer two-column */
+        .learn-explainer {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        /* Grid children must be allowed to shrink below their content width,
+           otherwise long copy / wide widgets overflow the track. */
+        .learn-copy,
+        .learn-visual {
+            min-width: 0;
+        }
+
+        .learn-copy p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .learn-copy strong {
+            color: var(--text-white);
+        }
+
+        .key-points {
+            display: grid;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .key-point {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 0.88rem;
+            color: var(--text-subtle);
+            line-height: 1.5;
+        }
+
+        .key-point .kp-ico {
+            color: var(--lr-green);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Visual panel = interactive widget */
+        .learn-visual {
+            background: rgba(10, 10, 14, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .visual-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--lr-accent);
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* Interactive: cable picker */
+        .cable-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .cable-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-subtle);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .cable-btn.active {
+            background: rgba(79, 172, 254, 0.18);
+            border-color: var(--lr-accent);
+            color: #fff;
+        }
+
+        .cable-info {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            min-height: 66px;
+        }
+
+        /* Interactive topology / devices diagram */
+        .topo-svg-box {
+            width: 100%;
+        }
+
+        .device-shape {
+            filter: drop-shadow(0 0 10px rgba(79, 172, 254, 0.4));
+        }
+
+        .node-tip {
+            fill: rgba(79, 172, 254, 0.9);
+            font-family: inherit;
+        }
+
+        /* Quiz */
+        .teamquiz {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .teamquiz .qq {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .quiz-opt {
+            text-align: left;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--text-subtle);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .quiz-opt:hover {
+            border-color: rgba(79, 172, 254, 0.5);
+            color: #fff;
+        }
+
+        .quiz-opt.right {
+            background: rgba(37, 211, 102, 0.18);
+            border-color: var(--lr-green);
+            color: #7bf1a2;
+        }
+
+        .quiz-opt.wrong {
+            background: rgba(255, 0, 85, 0.18);
+            border-color: #ff4d4d;
+            color: #ff8a8a;
+        }
+
+        .quiz-feedback {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            min-height: 20px;
+        }
+
+        /* IP visualizer */
+        .ip-visual {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--lr-accent);
+            text-align: center;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            word-break: break-all;
+        }
+
+        .ip-parts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .ip-part {
+            font-size: 0.74rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            padding: 6px 12px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .ip-part.active {
+            background: rgba(79, 172, 254, 0.18);
+            border-color: var(--lr-accent);
+            color: #fff;
+        }
+
+        .ip-explain {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.6;
+            min-height: 40px;
+        }
+
+        /* Subnet slider */
+        .subnet-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .subnet-row input[type="range"] {
+            flex: 1;
+            max-width: 180px;
+            accent-color: var(--lr-accent);
+        }
+
+        .subnet-out {
+            font-size: 0.8rem;
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        /* OSI match tiles */
+        .osi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .osi-layer {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.72rem;
+            transition: var(--transition-fast);
+        }
+
+        .osi-layer b {
+            display: block;
+            color: var(--lr-accent);
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .osi-layer small {
+            color: var(--text-muted);
+        }
+
+        /* Terminal demo */
+        .demo-terminal {
+            background: #050508;
+            border: 1px solid rgba(37, 211, 102, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.78rem;
+            color: #7bf1a2;
+            line-height: 1.7;
+            min-height: 120px;
+            max-height: 220px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            white-space: pre-wrap;
+        }
+
+        .demo-terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .demo-terminal::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 3px;
+        }
+
+        .demo-terminal::-webkit-scrollbar-thumb {
+            background: rgba(37, 211, 102, 0.35);
+            border-radius: 3px;
+        }
+
+        .demo-btn {
+            align-self: center;
+        }
+
+        /* Flashcard deck nav */
+        .fc-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .fc-nav-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            color: var(--text-subtle);
+            border-radius: var(--radius-pill);
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .fc-nav-btn:hover:not(:disabled) {
+            color: #fff;
+            border-color: rgba(79, 172, 254, 0.5);
+        }
+
+        .fc-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .fc-count {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        /* Clickable OSI layers */
+        .osi-layer {
+            cursor: pointer;
+        }
+
+        .osi-layer.expanded {
+            background: rgba(79, 172, 254, 0.16);
+            border-color: var(--lr-accent);
+        }
+
+        .osi-layer b {
+            cursor: pointer;
+        }
+
+        /* IP subnet selector */
+        .ip-subnet-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .ip-subnet-picker {
+            display: inline-flex;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .ip-subnet-picker button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 5px 12px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .ip-subnet-picker button.active {
+            background: rgba(79, 172, 254, 0.18);
+            color: #fff;
+        }
+
+        .ip-subnet-picker button + button {
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .ip-list-note {
+            font-size: 0.74rem;
+            color: var(--lr-green);
+            font-weight: 700;
+        }
+
+        /* Real terminal */
+        .demo-terminal-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .term-input-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #050508;
+            border: 1px solid rgba(37, 211, 102, 0.25);
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            padding: 8px 12px;
+        }
+
+        .term-prompt {
+            font-family: 'Consolas', monospace;
+            font-size: 0.78rem;
+            color: #7bf1a2;
+            white-space: nowrap;
+        }
+
+        .term-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #7bf1a2;
+            font-family: 'Consolas', monospace;
+            font-size: 0.78rem;
+        }
+
+        .terminal-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .term-chip {
+            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            padding: 4px 10px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .term-chip:hover {
+            color: #fff;
+            border-color: rgba(79, 172, 254, 0.5);
+        }
+
+        /* Learning-page reveal animations depend on an IntersectionObserver in
+           script.js that can leave dynamically-created content at opacity:0.
+           Keep every reveal element on this page visible. */
+        .learning-page .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Topology diagram */
+        .topo-wrap svg {
+            display: block;
+        }
+
+        .device-shape {
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .device-shape:hover rect {
+            stroke: #00f2fe;
+            filter: drop-shadow(0 0 6px rgba(0, 242, 254, 0.5));
+        }
+
+        .topo-packet {
+            transition: none;
+        }
+
+        .demo-terminal {
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+
+        /* Final quiz section */
+        .final-quiz {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .final-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+        }
+
+        .final-result .big {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--lr-accent);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.35), transparent);
+            margin: 0 auto;
+            max-width: 640px;
+        }
+
+        /* flashcard flip */
+        .fc-deck {
+            width: 100%;
+        }
+
+        .flashcard {
+            perspective: 900px;
+            margin: 0 auto;
+            max-width: 380px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            padding-top: 76%;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px 24px;
+            gap: 12px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(160deg, rgba(26, 32, 44, 0.95), rgba(13, 16, 24, 0.95));
+            border: 1px solid rgba(79, 172, 254, 0.35);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease;
+        }
+
+        .flashcard:hover .flashcard-face {
+            border-color: rgba(79, 172, 254, 0.6);
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, rgba(9, 30, 27, 0.96), rgba(6, 18, 16, 0.96));
+            border-color: var(--lr-green);
+        }
+
+        .flashcard:hover .flashcard-back {
+            border-color: rgba(37, 211, 102, 0.55);
+        }
+
+        /* decorative corner icons on the card */
+        .fc-corner {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .fc-corner-top {
+            top: 12px;
+            left: 12px;
+            color: var(--lr-accent);
+            background: rgba(79, 172, 254, 0.14);
+            border: 1px solid rgba(79, 172, 254, 0.35);
+        }
+
+        .fc-corner-bottom {
+            top: 12px;
+            right: 12px;
+            color: var(--lr-green);
+            background: rgba(37, 211, 102, 0.14);
+            border: 1px solid rgba(37, 211, 102, 0.35);
+        }
+
+        .fc-face-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .fc-term {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin: 4px 0 0;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .fc-back-term {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #d8fff0;
+            line-height: 1.7;
+            letter-spacing: 0;
+            max-width: 300px;
+            margin: 0;
+        }
+
+        .fc-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0 4px;
+        }
+
+        .fc-flip-hint {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.42);
+            margin-top: 6px;
+        }
+
+        .panel-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .learn-explainer {
+                grid-template-columns: 1fr;
+            }
+
+            .tl-counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .osi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body class="learning-page">
+
+    <!-- Background Ambient Glow & Cyber Grid -->
+    <div class="bg-grid-overlay"></div>
+    <div id="bg-tile-highlight"></div>
+    <div class="ambient-glow glow-cyber-1"></div>
+    <div class="ambient-glow glow-cyber-2"></div>
+
+    <!-- Header & Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html#beranda" class="brand-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                        <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                        <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                        <path d="M12 13v3"></path>
+                    </svg>
+                </div>
+                <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html#beranda" class="nav-link">Beranda</a></li>
+                    <li><a href="index.html#layanan" class="nav-link">Layanan</a></li>
+                    <li><a href="attacks.html" class="nav-link">Attack Center</a></li>
+                    <li><a href="learning.html" class="nav-link active">Belajar Jaringan</a></li>
+                    <li><a href="index.html#kontak" class="nav-link">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-sm btn-ai" id="btn-toggle-chat" title="Buka AI Asisten">
+                    <svg class="ai-logo-svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-nav" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#ai-grad-nav)"></circle>
+                        <ellipse class="ai-logo-orbit" cx="12" cy="12" rx="10.4" ry="4.3" stroke="#00f2fe"
+                            stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity="0.9"></ellipse>
+                        <line x1="5.9" y1="7.9" x2="12" y2="12" stroke="#00f2fe" stroke-width="0.9" opacity="0.7"></line>
+                        <line x1="18.1" y1="14.1" x2="12" y2="12" stroke="#4facfe" stroke-width="0.9" opacity="0.7"></line>
+                        <circle cx="4.6" cy="6.6" r="1.7" fill="#00f2fe"></circle>
+                        <circle cx="19.4" cy="15.4" r="1.7" fill="#4facfe"></circle>
+                        <circle cx="18" cy="4.4" r="1.2" fill="#7dfbff"></circle>
+                        <circle cx="6.4" cy="18.6" r="1.2" fill="#7dfbff"></circle>
+                        <path d="M20.3 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#00f2fe"></path>
+                    </svg>
+                    <span>Asisten AI</span>
+                </button>
+                <a href="index.html#beranda" class="btn btn-sm btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Kembali ke Utama</span>
+                </a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="learning-hero">
+            <div class="container text-center">
+                <div class="badge-pill">
+                    <span class="badge-dot pulse-green"></span>
+                    <span class="badge-text">Networking Learning Hub</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Jaringan Komputer, <br>
+                    <span class="gradient-text">Segala Esensial dengan Mudah</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Pelajari cara kerja internet dan jaringan dari nol — Ethernet, Router, Laptop, PC, Kabel,
+                    Fiber Optik, hingga IP Address. Setiap materi dibuat simpel dan bisa langsung dipraktikkan.
+                </p>
+
+                <div class="tl-counter-grid">
+                    <div class="tl-counter-card">
+                        <span class="counter-label">Modul Praktik</span>
+                        <span class="counter-number gradient-text" id="ct-modules">8</span>
+                        <span class="counter-subtext">Materi esensial</span>
+                    </div>
+                    <div class="tl-counter-card">
+                        <span class="counter-label">Kuis Interaktif</span>
+                        <span class="counter-number accent-text" id="ct-quiz">9</span>
+                        <span class="counter-subtext">Uji pemahaman</span>
+                    </div>
+                    <div class="tl-counter-card">
+                        <span class="counter-label">Diagram Visual</span>
+                        <span class="counter-number" id="ct-visual">8</span>
+                        <span class="counter-subtext">Simulasi live</span>
+                    </div>
+                    <div class="tl-counter-card">
+                        <span class="counter-label">Bahasa</span>
+                        <span class="counter-number accent-text">Easy</span>
+                        <span class="counter-subtext">Tanpa jargon rumit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER / STICKY NAV -->
+        <nav class="chapter-nav">
+            <div class="container">
+                <div class="chapter-nav-list" id="chapter-nav-list">
+                    <!-- populated via JS -->
+                </div>
+            </div>
+        </nav>
+
+        <!-- LESSON MODULES -->
+        <section class="section-padding">
+            <div class="container" id="lessons-box">
+                <!-- populated via JS -->
+            </div>
+
+            <!-- Divider -->
+            <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(79,172,254,.35),transparent);max-width:640px;margin:40px auto;"></div>
+
+            <!-- FINAL QUIZ -->
+            <div class="container final-quiz">
+                <div class="section-header text-center">
+                    <span class="section-tag">UJI PEMAHAMAN</span>
+                    <h2 class="section-title">Kuis <span class="gradient-text">Akhir</span></h2>
+                    <p class="section-subtitle">Lihat seberapa paham kamu tentang dasar-dasar jaringan setelah
+                        membaca semua modul.</p>
+                </div>
+                <div id="final-quiz-box"></div>
+            </div>
+
+            <!-- CTA -->
+            <section class="section-padding" style="text-align:center;padding-bottom:20px;">
+                <div class="container">
+                    <p class="section-subtitle" style="margin-bottom:20px">Mau praktik langsung di jaringan
+                        profesional? Konsultasikan kebutuhanmu dengan tim TJKT Smart Network.</p>
+                    <a href="index.html#kontak" class="btn btn-primary btn-lg">Konsultasi Gratis Sekarang</a>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="index.html#beranda" class="brand-logo">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                            <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                            <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                            <path d="M12 13v3"></path>
+                        </svg>
+                    </div>
+                    <span class="logo-text">TJKT <span class="logo-accent">Smart Network</span></span>
+                </a>
+                <p class="footer-desc">
+                    Pusat Edukasi Jaringan Komputer — Belajar esensial networking dengan cara yang mudah dan
+                    menyenangkan.
+                </p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="index.html#beranda">Beranda Utama</a></li>
+                    <li><a href="index.html#layanan">Layanan Bento</a></li>
+                    <li><a href="attacks.html">Attack Center</a></li>
+                    <li><a href="learning.html">Belajar Jaringan</a></li>
+                    <li><a href="index.html#kontak">Konsultasi Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-tech">
+                <h4>Materi Esensial</h4>
+                <div class="tech-pills">
+                    <span>Ethernet</span>
+                    <span>Router & Switch</span>
+                    <span>Fiber Optik</span>
+                    <span>IP Address</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <div class="container">
+                <p>&copy; 2026 TJKT Smart Network. All Rights Reserved. Networking Learning Hub.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING TERMINAL CLI BUTTON -->
+    <button class="cli-float-btn" id="btn-open-cli" title="Buka Developer CLI (Ctrl + ~)">
+        <span>[&gt;_ Terminal]</span>
+    </button>
+
+    <!-- CLI TERMINAL MODAL OVERLAY -->
+    <div id="cli-modal" class="cli-terminal-modal" style="display: none;">
+        <div class="cli-window">
+            <div class="cli-header">
+                <div class="cli-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    TJKT Shell v3.8.0 (type 'help' for commands)
+                </div>
+                <button class="modal-close" id="cli-close-btn"
+                    style="position: static; font-size: 1.4rem;">&times;</button>
+            </div>
+            <div class="cli-body" id="cli-body">
+                <div class="cli-output">Welcome to TJKT Smart Network Interactive Shell.
+                    Type 'help' to list available system commands.
+                    ─────────────────────────────────────────────────────────────</div>
+                <div class="cli-input-line">
+                    <span class="cli-prompt">tjkt-user@core:~$</span>
+                    <input type="text" class="cli-input" id="cli-input" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI CHAT ASSISTANT DRAWER -->
+    <div class="ai-chat-backdrop" id="ai-chat-backdrop"></div>
+    <aside class="ai-chat-drawer" id="ai-chat-drawer" aria-label="AI Asisten TJKT">
+        <div class="ai-chat-header">
+            <div class="ai-chat-brand">
+                <div class="ai-chat-avatar">
+                    <svg class="ai-logo-svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ai-grad-chat" cx="35%" cy="30%" r="90%">
+                                <stop offset="0%" stop-color="#ffffff"></stop>
+                                <stop offset="45%" stop-color="#00f2fe"></stop>
+                                <stop offset="100%" stop-color="#4facfe"></stop>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="12" cy="12" r="9" fill="rgba(0, 242, 254, 0.14)"></circle>
+                        <circle cx="12" cy="12" r="6.2" fill="url(#grad-chat)"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <div class="ai-chat-name">TJKT AI Asisten</div>
+                    <div class="ai-chat-status"><span class="ai-status-dot"></span> Online</div>
+                </div>
+            </div>
+            <button class="ai-chat-close" id="ai-chat-close" title="Tutup">&times;</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages"></div>
+        <div class="ai-chat-typing" id="ai-chat-typing" style="display:none;">
+            <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+        </div>
+        <form class="ai-chat-inputbar" id="ai-chat-form">
+            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Tanya apa saja..." autocomplete="off">
+            <button type="submit" class="ai-chat-send" title="Kirim">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon
+                        points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </form>
+    </aside>
+
+    <!-- JavaScript External -->
+    <script src="script.js"></script>
+
+    <!-- Learning page interactive engine (self-contained) -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ===== Quiz engine data ===== */
+            var QUIZES = [
+                { q: 'Apa fungsi utama sebuah ROUTER?', opts: ['Menghubungkan perangkat berbeda jaringan dan memilih jalur data', 'Menghubungkan Laptop ke monitor', 'Menyimpan data cloud', 'Menambah kapasitas baterai laptop'], ans: 0 },
+                { q: 'Perangkat apa yang biasanya jadi "pintu masuk" internet di sebuah rumah kantor?', opts: ['Monitor', 'Router / Modem', 'Keyboard', 'Speaker'], ans: 1 },
+                { q: 'Kabel UTP biasa digunakan untuk jaringan apa?', opts: ['LAN (Local Area Network)', 'Listrik 220V', 'Telepon rumah lama', 'Antena TV'], ans: 0 },
+                { q: 'Keunggulan utama FIBER OPTIK dibanding kabel tembaga adalah?', opts: ['Cepat dan jarak jauh via cahaya', 'Rasanya enak', 'Tidak butuh alat', 'Tidak perlu router'], ans: 0 },
+                { q: 'IP address berguna untuk apa?', opts: ['Menandai perangkat agar bisa saling mengirim data', 'Menambah RAM', 'Mempercepat CPU', 'Membuat tampilan bagus'], ans: 0 },
+                { q: 'Dua perangkat tergabung dalam jaringan yang sama biasanya menggunakan...', opts: ['IP address dan gateway yang sesuai', 'Kabel speaker yang sama', 'Tombol reset yang sama', 'Akun sosial media'], ans: 0 },
+                { q: 'Perangkat yang mengarahkan paket data antar komputer dan perangkat lain via MAC dikenal sebagai...', opts: ['Switch', 'Telepon', 'Kabel', 'Mouse'], ans: 0 },
+                { q: 'Protokol komunikasi di internet yang memecah data menjadi paket disebut...', opts: ['TCP/IP', 'MP3', 'PNG', 'USB'], ans: 0 },
+                { q: 'Untuk menghubungkan satu jaringan kantor dengan jaringan internet luar, perangkat yang wajib ada?', opts: ['Router/Gateway', 'Printer', 'Scanner', 'Web Cam'], ans: 0 }
+            ];
+
+            /* ===== Module data ===== */
+            var modules = [
+                {
+                    id: 'pengantar', num: '01', title: 'Apa itu Jaringan Komputer?', tag: 'PENGANTAR',
+                    copy: '<p>Jaringan komputer adalah sekumpulan <strong>perangkat</strong> (PC, laptop, printer, server) yang <strong>saling terhubung</strong> agar bisa berbagi <strong>data, file, dan internet</strong>. Pikirkan seperti <strong>jalan raya</strong>: perangkat adalah kendaraan, dan kabel/penggara adalah jalannya.</p>',
+                    points: ['Jaringan menghemat biaya: satu printer bisa dipakai banyak orang', 'Memungkinkan komunikasi cepat: email, chat, video', 'Berbagi internet dan file antar banyak perangkat dalam satu area (LAN) atau dunia (WAN/Internet)'],
+                    visual: 'flashcard'
+                },
+                {
+                    id: 'perangkat', num: '02', title: 'PC, Laptop & Perangkat Klien', tag: 'PERANGKAT',
+                    copy: 'PC dan Laptop adalah <strong>perangkat klien (client)</strong> — komputer pengguna yang meminta data. Laptop lebih ringkas dari PC karena semua komponen (CPU, layar, keyboard, baterai) menyatu dalam satu tubuh portabel.',
+                    points: ['Laptop = PC portabel dengan baterai & layar built-in', 'PC = desktop modular, mudah di-upgrade dan lebih murah di performa', 'Setiap klien butuh layar untuk muncul dan alamat (IP) agar bisa berkomunikasi'],
+                    visual: 'quiz'
+                },
+                {
+                    id: 'ethernet', num: '03', title: 'Ethernet & Kabel', tag: 'MEDIA',
+                    copy: '<strong>Ethernet</strong> adalah teknologi kabel untuk menghubungkan perangkat dalam jaringan LAN. Kabel yang paling umum adalah <strong>UTP</strong> (ujung konektor RJ45). Ini adalah "jalur darat" yang membawa sinyal listrik data antar perangkat.',
+                    points: ['RJ45: konektor plastik di ujung kabel jaringan', 'UTP: kabel berpasangan pilin untuk mengurangi gangguan', 'Kecepatan umum 100Mbps - 1/2.5/10Gbps tergantung kategori'],
+                    visual: 'cables'
+                },
+                {
+                    id: 'fiber', num: '04', title: 'Fiber Optik', tag: 'MEDIA',
+                    copy: '<strong>Fiber Optik</strong> mengirim data lewat <strong>cahaya</strong> di dalam serat kaca super tipis. Karena memakai cahaya, ia jauh lebih cepat dan menempuh jarak jauh tanpa banyak kehilangan sinyal.',
+                    points: ['Single Mode: satu berkas cahaya, jarak sangat jauh (WAN/backbone)', 'Multi Mode: beberapa cahaya, jarak sedang (LAN kampus)', 'Kebal terhadap gangguan listrik/interferensi elektromagnetik'],
+                    visual: 'fiber'
+                },
+                {
+                    id: 'switch', num: '05', title: 'Switch & Router', tag: 'PERANGKAT HUB',
+                    copy: '<strong>Switch</strong> menghubungkan banyak perangkat di dalam jaringan yang SAMA (LAN) dan membaca MAC address untuk mengantar data. <strong>Router</strong> bertugas menghubungkan jaringan yang BEDA — misal LAN ke internet — dan memilih jalur (rute) terbaik untuk paket data.',
+                    points: ['Switch = "stasiun" di dalam satu kota/jaringan', 'Router = "jembatan/telepon" ke kota lain & internet', 'Rumah/kantor butuh router sebagai gateway ke internet'],
+                    visual: 'topo'
+                },
+                {
+                    id: 'ip', num: '06', title: 'IP Address', tag: 'ALAMAT',
+                    copy: '<strong>IP Address</strong> adalah alamat rumah setiap perangkat di jaringan, contoh <strong>192.168.1.10</strong>. Persis seperti alamat pengiriman surat — data jadi tahu ke mana harus dikirim. Dibagi dua bagian: bagian jaringan (network) dan bagian perangkat (host).',
+                    points: ['IPv4: 4 blok angka 0-255 dipisah titik (misal 192.168.1.1)', 'Netmask (misal /24) mengatur berapa banyak perangkat yang bisa satu jaringan', 'Satu perangkat bisa punya beberapa alamat (IP, MAC, dll)'],
+                    visual: 'ip'
+                },
+                {
+                    id: 'osi', num: '07', title: 'Model OSI & Cara Data Bergerak', tag: 'KONSEP',
+                    copy: 'Saat kamu membuka website, data dipecah menjadi <strong>paket kecil</strong>, dikirim dari Laptop → Switch → Router → Internet → server, lalu jawabannya kembali lewat jalur yang sama. Model <strong>OSI 7 lapis</strong> adalah cara standar memahami proses berlapis ini.',
+                    points: ['Paket data = "surat" kecil yang diberi alamat pengirim & penerima', 'Router memutuskan jalur terbaik, diulang di tiap hop', 'Tata cara (protokol) yang baku agar semua perangkat saling paham'],
+                    visual: 'osi'
+                },
+                {
+                    id: 'praktik', num: '08', title: 'Praktik: Cek Koneksi ke IP', tag: 'PRACTICE',
+                    copy: 'Mari praktik konsep dengan simulasi terminal. Paket kecil dikirim dari laptopmu ke sebuah alamat IP. Baris hasil menunjukkan bagaimana perangkat di sisi lain merespons.',
+                    points: ['Ada perintah di komputer untuk mengetes sambungan ke suatu IP', 'Perangkat lawan menjawab = jalur/network berfungsi', 'Semakin rendah waktu balasan, semakin responsif koneksinya'],
+                    visual: 'terminal'
+                }
+            ];
+
+            /* Per-module interactive visual builders */
+            var visuals = {
+flashcard: function () {
+                    return `
+                        <div class="fc-deck">
+                            <div class="flashcard" data-flip>
+                                <div class="flashcard-inner">
+                                    <div class="flashcard-face">
+                                        <span class="fc-corner fc-corner-top">?</span>
+                                        <div class="fc-face-label">TEBAK ISTILAH</div>
+                                        <div class="fc-term" id="fc-term">JARINGAN</div>
+                                        <div class="fc-desc">Tebak penjelasannya, lalu balik kartu dengan satu klik.</div>
+                                        <div class="fc-flip-hint">↻ klik kartu untuk membalik</div>
+                                    </div>
+                                    <div class="flashcard-face flashcard-back">
+                                        <span class="fc-corner fc-corner-bottom">✓</span>
+                                        <div class="fc-face-label">JAWABAN</div>
+                                        <div class="fc-back-term" id="fc-term-back">…</div>
+                                        <div class="fc-flip-hint">↻ klik untuk kembali</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fc-nav">
+                                <button class="fc-nav-btn" id="fc-prev" data-dir="-1">‹ Sebelumnya</button>
+                                <span class="fc-count" id="fc-count">1 / 6</span>
+                                <button class="fc-nav-btn" id="fc-next" data-dir="1">Berikutnya ›</button>
+                            </div>
+
+                            <div class="panel-note">6 istilah inti jaringan. Gunakan tombol di atas atau panah ← → untuk berpindah.</div>
+                        </div>`;
+                },
+                quiz: function () {
+                    return `
+                    <div class="teamquiz" data-quiz-module="perangkat">
+                        <div class="qq">Kuis singkat — pilih jawaban benar:</div>
+                        <p style="font-size:0.82rem;color:var(--text-subtle);margin-bottom:8px">Apa perbedaan paling jelas antara PC dan Laptop?</p>
+                        <button class="quiz-opt" data-i="0">Laptop portabel (bawa & ada baterai) / PC desktop</button>
+                        <button class="quiz-opt" data-i="1">PC bisa internet, laptop tidak</button>
+                        <button class="quiz-opt" data-i="2">Tidak ada bedanya</button>
+                        <div class="quiz-feedback"></div>
+                    </div>`; 
+                },
+                cables: function () {
+                    return `
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="cable-picker">
+                        <button class="cable-btn" data-c="utp">UTP</button>
+                        <button class="cable-btn" data-c="stp">STP</button>
+                        <button class="cable-btn" data-c="fo">Fiber</button>
+                    </div>
+                    <div class="cable-info" id="cable-info">Pilih jenis kabel untuk melihat penjelasannya.</div>`;
+                },
+                fiber: function () {
+                    return `
+                    <div class="chip-grid" id="fiber-picker" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <button class="cable-btn active" data-f="s">Single-mode</button>
+                        <button class="cable-btn" data-f="m">Multi-mode</button>
+                    </div>
+                    <div class="cable-info" id="fiber-info" style="min-height:80px">Single-mode: inti 9 µm, satu sinar laser 1310/1550 nm, reach 10–80+ km. Klik tombol untuk membandingkan.</div>`;
+                },
+                topo: function () {
+                    return `
+                        <div class="topo-wrap" id="topo-box" style="cursor:pointer">
+                        <svg viewBox="0 0 420 150" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block">
+                          <g class="device-shape" data-dev="pc">
+                              <rect x="14" y="56" width="46" height="40" rx="5" fill="rgba(79,172,254,.15)" stroke="#4facfe"/>
+                              <text x="42" y="82" text-anchor="middle" fill="#bfe0ff" font-size="10">PC</text>
+                              <text x="42" y="132" text-anchor="middle" fill="#7d9bc9" font-size="9">IP .10</text>
+                          </g>
+                          <g class="device-shape" data-dev="laptop">
+                              <rect x="114" y="56" width="46" height="40" rx="5" fill="rgba(79,172,254,.15)" stroke="#4facfe"/>
+                              <text x="137" y="82" text-anchor="middle" fill="#bfe0ff" font-size="10">LAPTOP</text>
+                              <text x="137" y="132" text-anchor="middle" fill="#7d9bc9" font-size="9">IP .11</text>
+                          </g>
+                          <g class="device-shape" data-dev="switch">
+                              <rect x="208" y="52" width="56" height="48" rx="6" fill="rgba(168,85,247,.18)" stroke="#a855f7"/>
+                              <text x="236" y="82" text-anchor="middle" fill="#dcc4ff" font-size="10">SWITCH</text>
+                          </g>
+                          <g class="device-shape" data-dev="router">
+                              <rect x="308" y="52" width="56" height="48" rx="6" fill="rgba(255,0,85,.16)" stroke="#ff4d4d"/>
+                              <text x="336" y="82" text-anchor="middle" fill="#ffc8d0" font-size="10">ROUTER→</text>
+                              <text x="336" y="132" text-anchor="middle" fill="#7d9dc9" font-size="9">Internet</text>
+                          </g>
+                          <g class="topo-wire" stroke="rgba(255,255,255,.25)" fill="none" stroke-width="1.5">
+                              <line x1="76" y1="76" x2="114" y2="76"/>
+                              <line x1="160" y1="76" x2="208" y2="76"/>
+                              <line x1="264" y1="76" x2="292" y2="76"/>
+                          </g>
+                          <g class="topo-packet" fill="#00f2fe"><circle r="4" cx="-10" cy="76"/></g>
+                        </svg>
+                        <div class="panel-note" id="topo-note" style="font-size:.74rem;color:var(--text-muted);text-align:center">Klik perangkat untuk melihat jalur datanya.</div>
+                        </div>
+                    `;
+                },
+                ip: function () {
+                    return `
+                    <div class="visual-label">Alamat IP Pelanggan</div>
+                    <div class="ip-visual" id="ip-display">192.168.1.10</div>
+                    <div class="ip-parts" id="ip-parts">
+                        <span class="ip-part active" data-k="network">Network (192.168.1)</span>
+                        <span class="ip-part" data-k="host">Host (.10)</span>
+                    </div>
+                    <div class="ip-explain" id="ip-explain">Bagian "192.168.1" menentukan jaringan (network), bagian "10" menandai satu perangkat (host). Di rumah pakai mask /24 → 254 perangkat.</div>
+                    <div class="ip-subnet-row">
+                        <span class="visual-label" style="text-transform:none">Subnet mask:</span>
+                        <div class="ip-subnet-picker">
+                            <button data-slash="16" title="255.255.0.0">/16</button>
+                            <button data-slash="24" class="active" title="255.255.255.0">/24</button>
+                            <button data-slash="28" title="255.255.255.240">/28</button>
+                            <button data-slash="30" title="255.255.255.252">/30</button>
+                        </div>
+                    </div>
+                    <div class="panel-note" style="margin-top:10px;font-size:0.78rem;color:var(--text-muted);text-align:center" id="ip-subnet-note">/24 = 255.255.255.0 → 256 alamat, 254 host (network & broadcast dipakai).</div>`;
+                },
+                osi: function () {
+                    var L = [
+                        [1, 'Physical', 'Bit', 'Kabel UTP & Fiber Optik; voltase listrik / cahaya.'],
+                        [2, 'Data Link', 'Frame', 'Switch & MAC address; mengirim frame antar perangkat dalam LAN.'],
+                        [3, 'Network', 'Packet', 'IP address & routing; memilih jalur ke jaringan lain.'],
+                        [4, 'Transport', 'Segment', 'TCP/UDP + port; memastikan data sampai utuh.'],
+                        [5, 'Session', 'Data', 'Membuka & menutup sesi koneksi antar aplikasi.'],
+                        [6, 'Presentation', 'Data', 'Enkripsi, kompresi, & format data.'],
+                        [7, 'Application', 'Data', 'HTTP, DNS, email — yang berinteraksi dengan pengguna.']
+                    ];
+                    return `
+                        <div class="osi-grid" data-osi>
+                            ${L.map(function (l) {
+                                return `<div class="osi-layer" data-i="${l[0]}" data-detail="${l[3]}">
+                                    <b>${l[0]} ${l[1]}</b><small>${l[2]} · klik</small>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                        <div class="panel-note" id="osi-detail" style="margin-top:12px;font-size:0.78rem;color:var(--text-muted);text-align:center;min-height:20px">Klik salah satu lapisan untuk melihat penjelasannya.</div>`;
+                },
+                terminal: function () {
+                    return `
+                    <div class="demo-terminal-wrap">
+                        <div class="demo-terminal" id="term-demo">$ Ketik perintah di bawah, mis. ping 8.8.8.8 (lalu Enter). Ketik help untuk daftar.</div>
+                        <div class="term-input-line">
+                            <span class="term-prompt">root@network:~$</span>
+                            <input class="term-input" id="term-input" autocomplete="off" spellcheck="false" placeholder="ketik perintah…">
+                        </div>
+                        <div class="terminal-quick">
+                            <span class="term-chip" data-term-cmd="ping 8.8.8.8">ping 8.8.8.8</span>
+                            <span class="term-chip" data-term-cmd="ping 192.168.1.1">ping router</span>
+                            <span class="term-chip" data-term-cmd="ipconfig">ipconfig</span>
+                            <span class="term-chip" data-term-cmd="help">help</span>
+                        </div>
+                    </div>`;
+                }
+            };
+
+            /* ---- Build modules ---- */
+            var box = document.getElementById('lessons-box');
+            var chapters = document.getElementById('chapter-nav-list');
+
+            function buildPoints(pts) {
+                return '<div class="key-points">' + pts.map(p =>
+                    '<div class="key-point"><span class="kp-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>' + p + '</span></div>'
+                ).join('') + '</div>';
+            }
+
+            modules.forEach(function (m, i) {
+                if (!visuals[m.visual]) return;
+
+                /* Decorative divider between materials (after the first) */
+                if (i > 0) {
+                    var divider = document.createElement('div');
+                    divider.className = 'learn-divider';
+                    divider.setAttribute('aria-hidden', 'true');
+                    divider.innerHTML =
+                        '<span class="ld-line"></span>' +
+                        '<span class="ld-node"><span class="ld-dot"></span></span>' +
+                        '<span class="ld-line"></span>';
+                    box.appendChild(divider);
+                }
+
+                var sec = document.createElement('section');
+                sec.className = 'learn-module section-padding';
+                sec.id = 'mod-' + m.id;
+                sec.innerHTML =
+                    '<div class="container">' +
+                    '<div class="learn-module-head">' +
+                    '<span class="learn-module-num"><span class="dot"></span>' + m.num + ' · ' + m.tag + '</span>' +
+                    '<h2 class="section-title" style="margin:0 0 22px">' + m.title + '</h2>' +
+                    '</div>' +
+                    '<div class="learn-explainer">' +
+                    '<div class="learn-copy">' + m.copy +
+                    ((m.points && m.points.length) ? buildPoints(m.points) : '') +
+                    '</div>' +
+                    '<div class="learn-visual">' +
+                    '<span class="visual-label">Coba Interaktif</span>' +
+                    visuals[m.visual]() +
+                    '</div>' +
+                    '</div></div>';
+                box.appendChild(sec);
+
+                /* Modules are injected after script.js's reveal observer was created,
+                   so ensure they are visible immediately (never leave them at opacity:0). */
+                sec.classList.add('active');
+
+                var chip = document.createElement('a');
+                chip.href = '#mod-' + m.id;
+                chip.className = 'chapter-chip';
+                chip.textContent = m.num + '. ' + m.title;
+                chip.addEventListener('click', function (e) {
+                    document.querySelectorAll('.chapter-chip').forEach(function (c) { c.classList.remove('active'); });
+                    e.target.classList.add('active');
+                });
+                chapters.appendChild(chip);
+            });
+
+            /* ---- Sticky chapter scrollspy ---- */
+            /* A chip is highlighted only once its module actually enters the
+               reading area (under the sticky nav), and no chip is active while
+               you're still in the hero at the very top of the page. */
+            var chips = Array.prototype.slice.call(document.querySelectorAll('.chapter-chip'));
+            function updateScrollSpy() {
+                var threshold = 150; /* just below the sticky chapter nav */
+                var current = '';
+                var last = '';
+                chips.forEach(function (c) {
+                    var el = document.querySelector(c.getAttribute('href'));
+                    if (!el) return;
+                    var r = el.getBoundingClientRect();
+                    if (r.bottom <= threshold) last = c.getAttribute('href');
+                    if (r.top <= threshold && r.bottom > threshold) current = c.getAttribute('href');
+                });
+                /* scrolled past every module -> keep the last one highlighted */
+                if (!current) current = last;
+                chips.forEach(function (c) {
+                    c.classList.toggle('active', c.getAttribute('href') === current);
+                });
+            }
+            window.addEventListener('scroll', updateScrollSpy, { passive: true });
+            updateScrollSpy();
+
+            /* ---------- Delegated interactions ---------- */
+            document.addEventListener('click', function (e) {
+
+                /* Flashcard flip */
+                var flip = e.target.closest('.flashcard');
+                if (flip) { flip.classList.toggle('flipped'); return; }
+
+                /* Flashcards: prev / next */
+                var navBtn = e.target.closest('.fc-nav-btn');
+                if (navBtn) {
+                    fcNav(parseInt(navBtn.dataset.dir, 10) || 0);
+                    return;
+                }
+
+                /* Cables */
+                var cableBtn = e.target.closest('#cable-picker .cable-btn');
+                if (cableBtn) {
+                    document.querySelectorAll('#cable-picker .cable-btn').forEach(function (b) { b.classList.remove('active'); });
+                    cableBtn.classList.add('active');
+                    var info = document.getElementById('cable-info');
+                    var map = {
+                        utp: 'UTP (Unshielded Twisted Pair): 4 pasang kabel terpilin, konektor RJ45. Standar untuk LAN. Kategori umum — Cat5e: 1 Gbps / 100 m; Cat6: 10 Gbps / 55 m; Cat6a: 10 Gbps / 100 m.',
+                        stp: 'STP / F/FTP: UTP + lapisan foil/pelindung. Mengurangi interferensi elektromagnetik (EMI), cocok untuk area industri. Sensorinya butuh grounding.',
+                        fo: 'Fiber Optic: data lewat cahaya di serat kaca. Attenuation sangat rendah (0.2-0.4 dB/km), tahan EMI, untuk backbone jarak jauh. Paling cepat.'
+                    };
+                    info.textContent = map[cableBtn.dataset.c];
+                    return;
+                }
+
+                /* Fiber picker */
+                var fibBtn = e.target.closest('#fiber-picker .cable-btn');
+                if (fibBtn) {
+                    document.querySelectorAll('#fiber-picker .cable-btn').forEach(function (b) { b.classList.remove('active'); });
+                    fibBtn.classList.add('active');
+                    var fi = document.getElementById('fiber-info');
+                    fi.textContent = (fibBtn.dataset.f === 's')
+                        ? 'SINGLE-MODE: inti 9 µm, satu sinar laser. Dirac di 1310/1550 nm, reach 10–80+ km. Dipakai untuk backbone, FTTH, jarak antar kota.'
+                        : 'MULTI-MODE: inti lebih besar (50/62.5 µm), banyak cahaya. Dirac 850/1300 nm, jarak 100–550 m. Untuk LAN gedung/DC (OM3/OM4/OM5). Lebih murah, transceiver (VCSEL) lebih ramah.';
+                    return;
+                }
+
+                /* IP parts */
+                var ipPart = e.target.closest('#ip-parts .ip-part');
+                if (ipPart) {
+                    document.querySelectorAll('#ip-parts .ip-part').forEach(function (b) { b.classList.remove('active'); });
+                    ipPart.classList.add('active');
+                    document.getElementById('ip-explain').textContent = (ipPart.dataset.k === 'network')
+                        ? 'NETWORK: bagian "192.168.1" — dipakai mask, semua perangkat dalam jaringan yang sama berbagi bagian ini.'
+                        : 'HOST: bagian ".10" adalah identitas unik setiap perangkat di jaringan tersebut.';
+                    return;
+                }
+
+                /* IP subnet selector */
+                var slashBtn = e.target.closest('.ip-subnet-picker button');
+                if (slashBtn) {
+                    document.querySelectorAll('.ip-subnet-picker button').forEach(function (b) { b.classList.remove('active'); });
+                    slashBtn.classList.add('active');
+                    var slash = parseInt(slashBtn.dataset.slash, 10);
+                    var hosts = Math.pow(2, 32 - slash) - 2;
+                    var masks = { 16: '255.255.0.0', 24: '255.255.255.0', 28: '255.255.255.240', 30: '255.255.255.252' };
+                    document.getElementById('ip-subnet-note').textContent = '/' + slash + ' = ' + masks[slash] +
+                        ' → ' + Math.pow(2, 32 - slash) + ' alamat, ' + hosts + ' host (network & broadcast dipakai).';
+                    return;
+                }
+
+                /* OSI layer click */
+                var osiLayer = e.target.closest('[data-osi] .osi-layer');
+                if (osiLayer) {
+                    document.querySelectorAll('[data-osi] .osi-layer').forEach(function (b) { b.classList.remove('expanded'); });
+                    osiLayer.classList.add('expanded');
+                    var od = document.getElementById('osi-detail');
+                    if (od) od.textContent = 'Layer ' + osiLayer.dataset.i + ' — ' + osiLayer.dataset.detail;
+                    return;
+                }
+
+                /* Terminal quick chips */
+                var tch = e.target.closest('.term-chip');
+                if (tch) {
+                    mountTerminal();
+                    var ti = document.getElementById('term-input');
+                    if (ti) { ti.value = tch.dataset.termCmd; ti.focus(); }
+                    return;
+                }
+
+                /* Topology: click device → run packet animation */
+                var dev = e.target.closest('[data-dev]');
+                if (dev) {
+                    topoRun(dev.getAttribute('data-dev'));
+                    return;
+                }
+            });
+
+            /* ===== Topology packet demo ===== */
+            var PACKET_XS = { pc: [37, 137, 236, 336], laptop: [137, 236, 336], switch: [236, 336], router: [336] };
+            var topoTimer = null;
+            function topoRun(devName) {
+                var note = document.getElementById('topo-note');
+                var pk = document.querySelector('.topo-packet');
+                var wires = document.querySelectorAll('.topo-wire line');
+                if (!pk || !note) return;
+                if (topoTimer) { clearInterval(topoTimer); topoTimer = null; }
+                wires.forEach(function (w) { w.setAttribute('stroke', 'rgba(255,255,255,.25)'); });
+                var xs = PACKET_XS[devName] || [];
+                var idx = 0;
+                note.textContent = 'Paket dikirim dari ' + devName.toUpperCase() + ' → ' + xs.join(' → ');
+                pk.setAttribute('cx', '-10');
+                pk.setAttribute('opacity', '1');
+                var seg = 0, prevX = -10;
+                topoTimer = setInterval(function () {
+                    var cx = parseFloat(pk.getAttribute('cx'));
+                    cx += 4;
+                    pk.setAttribute('cx', cx);
+                    if (seg < xs.length && cx >= xs[seg]) {
+                        if (wires[seg]) wires[seg].setAttribute('stroke', '#00f2fe');
+                        seg++;
+                    }
+                    if (cx > 380) {
+                        clearInterval(topoTimer);
+                        topoTimer = null;
+                        pk.setAttribute('opacity', '0');
+                        note.textContent = 'Data sampai ke tujuan. Klik perangkat lain untuk mengirim ulang.';
+                    }
+                }, 16);
+            }
+
+            /* ===== Flashcard deck (6 istilah inti) ===== */
+            var FCARDS = [
+                { t: 'JARINGAN', b: 'Kumpulan perangkat saling terhubung untuk berbagi data, printer & internet.' },
+                { t: 'IP ADDRESS', b: 'Alamat unik tiap perangkat di jaringan (mis. 192.168.1.10) agar data tahu tujuannya.' },
+                { t: 'ROUTER', b: 'Menghubungkan jaringan yang BEDA & memilih jalur (routing) menuju internet. = gateway.' },
+                { t: 'SWITCH', b: 'Menghubungkan banyak perangkat dalam jaringan SAMA (LAN) via MAC address.' },
+                { t: 'UTP / RJ45', b: 'Kabel & konektor LAN standar (Cat5e/Cat6/Cat6a). Membawa data sebagai sinyal listrik.' },
+                { t: 'FIBER OPTIK', b: 'Serat kaca yang mengirim data lewat cahaya; sangat cepat & jarak jauh.' }
+            ];
+            var fcIdx = 0;
+            function renderFC() {
+                var ft = document.getElementById('fc-term');
+                var fb = document.getElementById('fc-term-back');
+                var c = document.getElementById('fc-count');
+                var fl = document.querySelector('.flashcard');
+                if (ft) ft.textContent = FCARDS[fcIdx].t;
+                if (fb) fb.textContent = FCARDS[fcIdx].b;
+                if (c) c.textContent = (fcIdx + 1) + ' / ' + FCARDS.length;
+                if (fl) fl.classList.remove('flipped');
+                var prev = document.getElementById('fc-prev');
+                var next = document.getElementById('fc-next');
+                if (prev) prev.disabled = fcIdx === 0;
+                if (next) next.disabled = fcIdx >= FCARDS.length - 1;
+            }
+            function fcNav(dir) {
+                var n = fcIdx + dir;
+                if (n < 0 || n >= FCARDS.length) return;
+                fcIdx = n;
+renderFC();
+
+            /* Keyboard navigation: <- / -> flips through the flashcard deck
+               (ignored while typing in inputs, e.g. the interactive terminal). */
+            document.addEventListener('keydown', function (e) {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+                if (e.key === 'ArrowRight') { fcNav(1); e.preventDefault(); }
+                else if (e.key === 'ArrowLeft') { fcNav(-1); e.preventDefault(); }
+            });
+            }
+            renderFC();
+
+            /* ===== Real interactive terminal ===== */
+            var termBusy = false;
+            function mountTerminal() {
+                var inp = document.getElementById('term-input');
+                if (!inp) return;
+                inp.removeEventListener('keydown', termKey);
+                inp.addEventListener('keydown', termKey);
+            }
+            function termKey(e) {
+                if (e.key === 'Enter') {
+                    var inp = e.target;
+                    termRun(inp.value);
+                    inp.value = '';
+                }
+            }
+            function termPrint(text) {
+                var out = document.getElementById('term-demo');
+                if (out) {
+                    var scroll = out.scrollHeight;
+                    out.textContent += text + '\n';
+                    out.scrollTop = out.scrollHeight;
+                }
+            }
+            function termRun(cmd) {
+                if (!cmd || !cmd.trim()) return;
+                if (termBusy) { termPrint('$ (proses sebelumnya masih berjalan…)'); return; }
+                var c = cmd.trim();
+                termPrint('$ ' + c);
+                var out = document.getElementById('term-demo');
+                if (c === 'help') {
+                    termPrint('Perintah tersedia:\n  ping <ip/host>   cek koneksi\n  ipconfig          info IP perangkat\n  traceroute <ip>   jalur paket\n  clear             bersihkan layar\n  help              daftar ini');
+                    return;
+                }
+                if (c === 'clear') {
+                    if (out) out.textContent = '';
+                    return;
+                }
+                if (c === 'ipconfig') {
+                    termPrint('IPv4 Address . . . . . . : 192.168.1.10\nSubnet Mask . . . . . . : 255.255.255.0 (/24)\nDefault Gateway . . . . : 192.168.1.1');
+                    return;
+                }
+                if (c.indexOf('traceroute') === 0) {
+                    var tr = c.split(' ')[1] || '8.8.8.8';
+                    termPrint('traceroute ke ' + tr + ', maks 30 hop…');
+                    termBusy = true;
+                    var hops = ['1 192.168.1.1 (gateway) 1ms', '2 10.0.0.1 (ISP) 3ms', '3 203.190.32.1 8ms', '4 ' + tr + ' 12ms'];
+                    var hi = 0;
+                    var ht = setInterval(function () {
+                        termPrint(hops[hi]);
+                        hi++;
+                        if (hi >= hops.length) { clearInterval(ht); termBusy = false; termPrint('Trace selesai (4 hop).'); }
+                    }, 380);
+                    return;
+                }
+                if (c.indexOf('ping') === 0) {
+                    var target = c.split(' ')[1] || '8.8.8.8';
+                    termBusy = true;
+                    termPrint('PING ' + target + ' (32 bytes data):');
+                    var replies = [
+                        'Reply from ' + target + ': bytes=32 time=12ms TTL=116',
+                        'Reply from ' + target + ': bytes=32 time=11ms TTL=116',
+                        'Reply from ' + target + ': bytes=32 time=13ms TTL=117',
+                        'Reply from ' + target + ': bytes=32 time=12ms TTL=116'
+                    ];
+                    var i = 0;
+                    var t = setInterval(function () {
+                        termPrint(replies[i]);
+                        i++;
+                        if (i >= replies.length) {
+                            clearInterval(t);
+                            termBusy = false;
+                            termPrint('Ping selesai: 4 terkirim, 4 diterima (0% loss). Sambungan OK.');
+                        }
+                    }, 340);
+                    return;
+                }
+                termPrint("'" + c.split(' ')[0] + "' bukan perintah. Ketik 'help' untuk daftar.");
+            }
+            mountTerminal();
+
+            /* ---------- Simple in-module quiz engine (quiz visual) ---------- */
+            document.addEventListener('click', function (e) {
+                var opt = e.target.closest('.quiz-opt');
+                if (!opt) return;
+                var wrap = opt.closest('.teamquiz');
+                if (!wrap) return;
+                var fbs = wrap.querySelector('.quiz-feedback');
+                var opts = Array.prototype.slice.call(wrap.querySelectorAll('.quiz-opt'));
+                opts.forEach(function (o) { o.classList.remove('right', 'wrong'); });
+                /* PC vs Laptop question */
+                if (parseInt(opt.dataset.i, 10) === 0) {
+                    opt.classList.add('right');
+                    if (fbs) fbs.innerHTML = '✅ Benar! Laptop dirancang portabel (baterai & layar menyatu), sedangkan PC desktop lebih modular dan biasanya lebih kencang untuk harga yang sama.';
+                } else {
+                    opt.classList.add('wrong');
+                    if (fbs) fbs.innerHTML = '❌ Belum tepat. Coba lagi.';
+                }
+            });
+
+            /* ---------- Final quiz ---------- */
+            var fq = document.getElementById('final-quiz-box');
+            var qIndex = 0, fScore = 0, fOpts = null;
+
+            function renderFinalQ() {
+                if (qIndex >= QUIZES.length) {
+                    var grade = fScore / QUIZES.length * 100;
+                    fq.innerHTML =
+                        '<div class="final-result">' +
+                        '<div class="big">' + Math.round(grade) + '%</div>' +
+                        '<h3 style="margin:6px 0">' + (grade >= 70 ? '🎉 Hebat! Kamu paham jaringan.' : '💡 Lumayan. Coba baca lagi modul di atas.') + '</h3>' +
+                        '<p style="color:var(--text-muted)">Skor: ' + fScore + ' dari ' + QUIZES.length + ' jawaban benar.</p>' +
+                        '<button class="btn btn-primary demo-btn" id="quiz-restart">Ulangi Kuis</button>' +
+                        '</div>';
+                    var rr = document.getElementById('quiz-restart');
+                    if (rr) rr.addEventListener('click', function () { qIndex = 0; fScore = 0; renderFinalQ(); });
+                    return;
+                }
+                var d = QUIZES[qIndex];
+                fq.innerHTML =
+                    '<div class="glass-card" style="padding:26px">' +
+                    '<div class="badge-pill" style="margin-bottom:14px"><span class="badge-dot pulse-green"></span><span class="badge-text">Pertanyaan ' + (qIndex + 1) + ' / ' + QUIZES.length + '</span></div>' +
+                    '<p style="font-weight:700;color:var(--text-white);margin-bottom:16px;font-size:1rem">' + d.q + '</p>' +
+                    '<div style="display:flex;flex-direction:column;gap:10px">' +
+                    d.opts.map(function (o, idx) {
+                        return '<button class="quiz-opt" data-i="' + idx + '"><span>' + o + '</span></button>';
+                    }).join('') +
+                    '</div>' +
+                    '<div class="quiz-feedback" style="margin-top:14px"></div>' +
+                    '</div>';
+
+                fq.querySelectorAll('.quiz-opt').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var idx = parseInt(btn.dataset.i, 10);
+                        var fb = fq.querySelector('.quiz-feedback');
+                        var all = fq.querySelectorAll('.quiz-opt');
+                        all.forEach(function (b) { b.classList.remove('right', 'wrong'); });
+                        if (idx === d.ans) {
+                            btn.classList.add('right');
+                            fScore++;
+                            fb.innerHTML = '✅ Benar!';
+                        } else {
+                            all.forEach(function (b) { if (parseInt(b.dataset.i, 10) === d.ans) b.classList.add('right'); });
+                            btn.classList.add('wrong');
+                            fb.innerHTML = '❌ Tidak tepat. Jawabannya: <strong>' + (d.opts[d.ans]) + '</strong>';
+                        }
+                        var nxt = document.createElement('button');
+                        nxt.className = 'btn btn-secondary btn-sm';
+                        nxt.style.marginTop = '14px';
+                        nxt.innerHTML = 'Lanjut ➜';
+                        nxt.addEventListener('click', function () { qIndex++; renderFinalQ(); });
+                        fq.appendChild(nxt);
+                        all.forEach(function (b) { b.disabled = 'disabled'; });
+                    });
+                });
+            }
+            if (fq) renderFinalQ();
+
+        })();
+    </script>
+
+</body>
+
+</html>
